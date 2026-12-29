@@ -281,7 +281,7 @@ if(view!=="home"&&!(history.state&&history.state.p===view))history.pushState({p:
 const r=S.run;
 if(view==="lab")return lab();
 if(view==="home"){
- el("div","","hero").innerHTML=`<div><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#4f46e5"/><rect x="12" y="43" width="40" height="9" rx="4.5" fill="#fff" opacity=".55"/><rect x="12" y="31" width="40" height="9" rx="4.5" fill="#fff" opacity=".8"/><rect x="18" y="13" width="28" height="13" rx="5" fill="#22d3ee" transform="rotate(-8 32 19)"/></svg><h1 dir="ltr">StackUp</h1></div><p>بنك أسئلة هياكل البيانات</p><p>${SETS.all[1].length} سؤال بالإجابة والتفسير</p></div><div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
+ el("div","","hero").innerHTML=`<div><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#4f46e5"/><rect x="12" y="43" width="40" height="9" rx="4.5" fill="#fff" opacity=".55"/><rect x="12" y="31" width="40" height="9" rx="4.5" fill="#fff" opacity=".8"/><rect x="18" y="13" width="28" height="13" rx="5" fill="#22d3ee" transform="rotate(-8 32 19)"/></svg><h1 dir="ltr">StackUp</h1></div><p>بنك أسئلة هياكل البيانات</p><p>${["s1","s2","s3","f4","f22","f25","mid"].reduce((n,k)=>n+SETS[k][1].length,0)} سؤال بالإجابة والتفسير</p></div><div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
  if(r&&r.i<r.ids.length)el("button",`كمّل: ${r.name} (سؤال ${r.i+1} من ${r.ids.length})`,"wide main",()=>{view="quiz";draw()});
  const g=el("div","","grid");
  for(const [name,ids] of ["s1","s2","s3","f4","f22","f25","mid","all"].map(k=>SETS[k])){
