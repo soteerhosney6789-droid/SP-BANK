@@ -82,7 +82,10 @@ button,.q,.ex{backdrop-filter:blur(12px)}
 .pile{flex-direction:column-reverse;width:9rem;height:17rem;margin:auto;border-top:0}
 .line{height:3.2rem;overflow-x:auto;border-inline:0}
 .lab b{display:grid;place-items:center;flex:none;min-width:3rem;height:2.4rem;border-radius:9px;color:#fff;background:linear-gradient(120deg,#6366f1,#0e9aa7);animation:drop .45s cubic-bezier(.3,1.5,.5,1)}
-.line b{animation-name:slide}
+.ex.alarm{background:linear-gradient(135deg,#dc2626,#9f1239);color:#fff;border:2px solid #fecaca;border-radius:16px;text-align:center;font-weight:600;box-shadow:0 0 28px #ef4444aa;animation:shake .4s}
+.alarm strong{display:block;font-size:2rem;font-weight:800;line-height:1.4;direction:ltr}
+.lab.full{border-color:#ef4444;box-shadow:0 0 22px #ef4444aa;animation:shake .4s}
+.line b{animation-name:slide;flex:0 0 calc((100% - 30px)/6);min-width:0}
 .lab b.out{transition:.35s;opacity:0;transform:translateY(-50px)}
 .line b.out{transform:translateX(-60px)}
 @keyframes drop{from{opacity:0;transform:translateY(-90px)}}
@@ -330,12 +333,16 @@ function lab(){
   const items=[];
   el("h2",title);
   const box=el("div","",isStack?"lab pile":"lab line"),row=el("div","","nav"),msg=el("p",isStack?"القمة هي آخر عنصر فوق.":"الأمام على الشمال والخلف على اليمين.","ex");
+  const calm=()=>{msg.className="ex";box.classList.remove("full")};
+  const alarm=(word,why)=>{calm();void msg.offsetWidth;msg.className="ex alarm";msg.innerHTML=`<strong>⚠️ ${word}!</strong>${why}`;box.classList.add("full")};
   row.append(el("button",add,"main",()=>{
-   if(items.length>=6){msg.textContent="Overflow: مفيش مكان (السعة 6).";return}
+   if(items.length>=6){alarm("Overflow","مفيش مكان، السعة 6 بس.");return}
+    calm();
    const d=document.createElement("b");d.textContent=next++;items.push(d);box.append(d);
    msg.textContent=`${add}(${d.textContent}) وعدد العناصر ${items.length}`;
   }),el("button",del,"",()=>{
-   if(!items.length){msg.textContent="Underflow: مفيش عناصر تتحذف.";return}
+   if(!items.length){alarm("Underflow","مفيش عناصر تتحذف.");return}
+    calm();
    const d=isStack?items.pop():items.shift();d.className="out";setTimeout(()=>d.remove(),350);
    msg.textContent=`${del}() طلّعت ${d.textContent}`;
   }));
