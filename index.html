@@ -70,6 +70,24 @@ button,.q,.ex{backdrop-filter:blur(12px)}
 @keyframes reveal{from{clip-path:circle(0 at 50% 30px)}to{clip-path:circle(150% at 50% 30px)}}
 @media(prefers-reduced-motion:reduce){*,::view-transition-new(root){animation:none!important}}
 </style>
+<style>
+.nav{display:flex;gap:.6rem;margin:.8rem 0}.nav button{flex:1}
+.map{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:ltr}
+.map button{min-width:2.5rem;padding:.2rem;border-radius:10px;font-size:.9rem}
+.map .now{outline:3px solid var(--acc)}
+.grid button small{display:block;font-weight:400;color:var(--mute)}
+.bar{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.lab{display:flex;gap:6px;direction:ltr;padding:10px;border:3px solid var(--acc);border-radius:14px}
+.pile{flex-direction:column-reverse;width:9rem;height:17rem;margin:auto;border-top:0}
+.line{height:3.2rem;overflow-x:auto;border-inline:0}
+.lab b{display:grid;place-items:center;flex:none;min-width:3rem;height:2.4rem;border-radius:9px;color:#fff;background:linear-gradient(120deg,#6366f1,#0e9aa7);animation:drop .45s cubic-bezier(.3,1.5,.5,1)}
+.line b{animation-name:slide}
+.lab b.out{transition:.35s;opacity:0;transform:translateY(-50px)}
+.line b.out{transform:translateX(-60px)}
+@keyframes drop{from{opacity:0;transform:translateY(-90px)}}
+@keyframes slide{from{opacity:0;transform:translateX(90px)}}
+</style>
 </head>
 <body>
 <button id="theme"></button>
@@ -212,23 +230,33 @@ const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 let view="home";
 
 function el(tag,text,cls,click){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(click)e.onclick=click;app.append(e);return e}
-function start(name,ids){S.run={name,ids:[...ids],i:0,ans:[],t:0};view="quiz";save();draw()}
+function start(name,ids){const mix=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+S.run={name,ids:S.shuffle?mix([...ids]):[...ids],i:0,ans:[],t:0};
+if(S.shuffle)S.run.ord=S.run.ids.map(id=>{const all=[...Q[id][1].keys()],end=k=>/none|all|both/i.test(Q[id][1][k]);return [...mix(all.filter(k=>!end(k))),...all.filter(end)]});view="quiz";save();draw()}
 function home(){view="home";draw()}
 
 function draw(){
 app.textContent="";scrollTo(0,0);
 const r=S.run;
+if(view==="lab")return lab();
 if(view==="home"){
  el("div","","hero").innerHTML=`<div><h1>بنك أسئلة هياكل البيانات</h1><p>${SETS.all[1].length} سؤال بالإجابة والتفسير</p></div><div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
  if(r&&r.i<r.ids.length)el("button",`كمّل: ${r.name} (سؤال ${r.i+1} من ${r.ids.length})`,"wide main",()=>{view="quiz";draw()});
  const g=el("div","","grid");
- for(const [name,ids] of Object.values(SETS))g.append(el("button",`${name}: ${ids.length} سؤال`,"wide",()=>start(name,ids)));
+ for(const [name,ids] of ["s1","s2","s3","f4","f22","f25","mid","all"].map(k=>SETS[k])){
+  const b=el("button",`${name}: ${ids.length} سؤال`,"wide",()=>start(name,ids)),n=ids.filter(i=>(S.solved||[]).includes(i)).length,best=(S.best||{})[name];
+  b.innerHTML=`${name}: ${ids.length} سؤال<small>حليت ${n} من ${ids.length}${best===undefined?"":`، أعلى نتيجة ${best}%`}</small><span class="bar"><span style="width:${Math.round(n*100/ids.length)}%"></span></span>`;
+  g.append(b);
+ }
+ el("button",S.shuffle?"🔀 خلط الأسئلة والاختيارات: شغال":"🔀 خلط الأسئلة والاختيارات: مقفول","wide",()=>{S.shuffle=!S.shuffle;save();draw()});
+ el("button","🧪 جرّب الـ Stack والـ Queue بإيدك","wide",()=>{view="lab";draw()});
  const w=el("button",`الأسئلة الخاطئة (${S.wrong.length})`,"wide",()=>start("الأسئلة الخاطئة",S.wrong));
  w.disabled=!S.wrong.length;
  return;
 }
 if(r.i>=r.ids.length){
  const good=r.ids.filter((id,k)=>r.ans[k]===Q[id][2]).length, bad=r.ids.filter((id,k)=>r.ans[k]!==Q[id][2]);
+ S.best=S.best||{};S.best[r.name]=Math.max(S.best[r.name]||0,Math.round(good*100/r.ids.length));save();
  el("h1","خلصت "+r.name);
  const pct=Math.round(good*100/r.ids.length);
  el("div","").innerHTML=`<div class="ring" style="--p:${pct}"><b>${pct}%</b></div>`;
@@ -242,11 +270,12 @@ const id=r.ids[r.i],[q,opts,c,ex]=Q[id],a=r.ans[r.i],done=a!==undefined;
 const top=el("div","","top");
 top.innerHTML=`<button>الرئيسية</button><span>سؤال ${r.i+1} من ${r.ids.length}</span><span id="clock">${fmt(r.t)}</span>`;
 top.firstChild.onclick=home;
-const p=el("progress","");p.max=r.ids.length;p.value=r.i+(done?1:0);
+const p=el("progress","");p.max=r.ids.length;p.value=r.ids.filter((_,k)=>r.ans[k]!==undefined).length;
 el("p",q,"q");
-opts.forEach((o,k)=>{
+(r.ord?r.ord[r.i]:[...opts.keys()]).forEach(k=>{const o=opts[k];
  const b=el("button",o,"wide o"+(done&&k===c?" ok":done&&k===a?" no":""),()=>{
   r.ans[r.i]=k;
+  S.solved=[...new Set([...(S.solved||[]),id])];
   S.wrong=S.wrong.filter(x=>x!==id);
   if(k!==c)S.wrong.push(id);
   save();draw();
@@ -256,8 +285,36 @@ opts.forEach((o,k)=>{
 if(done){
  el("p",a===c?"✓ إجابة صح":"✗ إجابة غلط، الصح: "+opts[c],a===c?"ex ok":"ex no").dir="auto";
  el("p",ex,"ex");
- el("button",r.i+1<r.ids.length?"السؤال التالي":"اعرض النتيجة","wide main",()=>{r.i++;save();draw()});
 }
+const nav=el("div","","nav");
+const go=k=>{r.i=k;save();draw()};
+const prev=el("button","السابق","",()=>go(r.i-1));prev.disabled=!r.i;nav.append(prev);
+const left=r.ids.findIndex((_,k)=>r.ans[k]===undefined);
+nav.append(el("button",r.i+1<r.ids.length?"التالي":left<0?"اعرض النتيجة":"أول سؤال ما اتحلش","main",()=>go(r.i+1<r.ids.length?r.i+1:left<0?r.ids.length:left)));
+const map=el("div","","map");
+r.ids.forEach((q,k)=>{
+ const a=r.ans[k];
+ map.append(el("button",String(k+1),(a===undefined?"":a===Q[q][2]?"ok":"no")+(k===r.i?" now":""),()=>go(k)));
+});
+}
+function lab(){
+ el("button","الرئيسية","",home);
+ el("h1","معمل الـ Stack والـ Queue");
+ let next=1;
+ for(const [title,add,del,isStack] of [["Stack (آخر داخل أول خارج)","push","pop",true],["Queue (أول داخل أول خارج)","enqueue","dequeue",false]]){
+  const items=[];
+  el("h2",title);
+  const box=el("div","",isStack?"lab pile":"lab line"),row=el("div","","nav"),msg=el("p",isStack?"القمة هي آخر عنصر فوق.":"الأمام على الشمال والخلف على اليمين.","ex");
+  row.append(el("button",add,"main",()=>{
+   if(items.length>=6){msg.textContent="Overflow: مفيش مكان (السعة 6).";return}
+   const d=document.createElement("b");d.textContent=next++;items.push(d);box.append(d);
+   msg.textContent=`${add}(${d.textContent}) وعدد العناصر ${items.length}`;
+  }),el("button",del,"",()=>{
+   if(!items.length){msg.textContent="Underflow: مفيش عناصر تتحذف.";return}
+   const d=isStack?items.pop():items.shift();d.className="out";setTimeout(()=>d.remove(),350);
+   msg.textContent=`${del}() طلّعت ${d.textContent}`;
+  }));
+ }
 }
 setInterval(()=>{
  const r=S.run;
