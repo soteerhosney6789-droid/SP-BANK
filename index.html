@@ -161,7 +161,7 @@ Q.push([Q[20][0],["10, 20","20, 30","30, 10","None of the above"],3,"النات�
 const n=a=>a.map(x=>x-1);
 const SETS={
 f22:["فاينل 2022",n([7,8,9,10,11,3,4,17,26,22,23,18,19,20,24,25,27,28,29,30,13,31,32,5,6,12,14,15,16,41])],
-f4:["ملف 4",[...Array(40).keys()]],
+f4:["فاينل 2019",[...Array(40).keys()]],
 all:["كل الملفات مرة واحدة (بدون تكرار)",[...Array(40).keys()]]};
 
 const A=(q,o,c,e)=>Q.push([q,o.split("|"),c,e])-1;
@@ -241,11 +241,14 @@ A("A search that pursues a single path to a dead end, then explores alternatives
 A("Linear queue in an array of size Z: the overflow condition is …","rear = Z-1|rear = Z|rear = front|rear = front+1",0,"آخر فهرس Z-1. (الورقة متعلّم فيها rear = Z.)"),
 A("Which property is obeyed by all three tree traversals?","Right subtrees before left|Left subtrees before right|Root before left|Root before right",1,"الشمال دايماً قبل اليمين."),
 A("Stack of size 5: push4,push3,pop,push7,push6,pop,push5,push8,pop,push9,push10,pop,push11,top,push13, then several pops. What happens?","Runs smoothly|Underflow|Overflow|None",2,"push13 بتيجي والـ Stack فيه 5 عناصر.")];
-SETS.f25=["فاينل 2025",S5];SETS.mid=["الميدترم",mid];SETS.s1=["ملف 1",S1];SETS.s2=["ملف 2",S2];SETS.s3=["ملف 3",S3];
+SETS.f25=["فاينل 2025",S5];SETS.mid=["الميدترم",mid];SETS.s1=["ميدتيرم 2025",S1];SETS.s2=["فاينل 2026",S2];SETS.s3=["فاينل 2023",S3];
 delete SETS.all;SETS.all=["كل الملفات مرة واحدة",[...Q.keys()].filter(i=>i!==40)];
 const KEY="ds-quiz";
 let S={run:null,wrong:[]};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+for(const [a,b] of [["ملف 1","ميدتيرم 2025"],["ملف 2","فاينل 2026"],["ملف 3","فاينل 2023"],["ملف 4","فاينل 2019"]]){
+ if(S.best&&a in S.best){S.best[b]=S.best[a];delete S.best[a]}
+ if(S.run&&S.run.name===a)S.run.name=b}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const app=document.getElementById("app");
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
