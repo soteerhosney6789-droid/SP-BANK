@@ -266,10 +266,15 @@ function home(){if(history.state&&history.state.p)history.back();else{view="home
 // زرار الرجوع في الموبايل يرجّع للقائمة الرئيسية
 addEventListener("popstate",e=>{view=(e.state&&e.state.p)||"home";if(view==="quiz"&&!S.run)view="home";draw()});
 
-let lastScreen="";
+let lastScreen="",prevQuiz="";
 // الصفحة تفضل مكانها طول ما إنت في نفس السؤال
 function draw(){const y=scrollY,now=view+(view==="quiz"&&S.run?":"+S.run.name+":"+S.run.i:""),same=now===lastScreen;lastScreen=now;
-render();if(same)scrollTo({top:y,behavior:"instant"})}
+render();
+const quiz=view==="quiz"&&S.run,t=quiz&&app.querySelector(".top");
+if(same)scrollTo({top:y,behavior:"instant"});
+// سؤال جديد: ما نطلعش أكتر من اللازم عشان السؤال يبان
+else if(t&&t.nextElementSibling&&now.split(":")[1]===prevQuiz)scrollTo({top:Math.min(y,t.nextElementSibling.getBoundingClientRect().top+scrollY-8),behavior:"instant"});
+prevQuiz=quiz?S.run.name:""}
 function render(){
 app.textContent="";scrollTo(0,0);
 if(view!=="home"&&!(history.state&&history.state.p===view))history.pushState({p:view},"");
