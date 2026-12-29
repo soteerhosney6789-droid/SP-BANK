@@ -71,7 +71,7 @@ button,.q,.ex{backdrop-filter:blur(12px)}
 @media(prefers-reduced-motion:reduce){*,::view-transition-new(root){animation:none!important}}
 </style>
 <style>
-.nav{display:flex;gap:.6rem;margin:.8rem 0}.nav button{flex:1}
+.nav{flex-wrap:wrap;display:flex;gap:.6rem;margin:.8rem 0}.nav button{flex:1}
 .map{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:ltr}
 .map button{min-width:2.5rem;padding:.2rem;border-radius:10px;font-size:.9rem}
 .map .now{outline:3px solid var(--acc)}
@@ -87,6 +87,14 @@ button,.q,.ex{backdrop-filter:blur(12px)}
 .line b.out{transform:translateX(-60px)}
 @keyframes drop{from{opacity:0;transform:translateY(-90px)}}
 @keyframes slide{from{opacity:0;transform:translateX(90px)}}
+</style>
+<style>
+.bst{direction:ltr;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;margin-bottom:.6rem}
+.bst svg{display:block;margin:auto}
+.bst line{stroke:var(--line);stroke-width:3}
+.bst circle{fill:#4f46e5;transition:fill .3s}
+.bst .lit circle{fill:#d97706;stroke:#fde68a;stroke-width:4}
+.bst text{fill:#fff;text-anchor:middle;font-weight:800;font-size:15px}
 </style>
 </head>
 <body>
@@ -249,7 +257,7 @@ if(view==="home"){
   g.append(b);
  }
  el("button",S.shuffle?"🔀 خلط الأسئلة والاختيارات: شغال":"🔀 خلط الأسئلة والاختيارات: مقفول","wide",()=>{S.shuffle=!S.shuffle;save();draw()});
- el("button","🧪 جرّب الـ Stack والـ Queue بإيدك","wide",()=>{view="lab";draw()});
+ el("button","🧪 جرّب الـ Stack والـ Queue والـ Tree بإيدك","wide",()=>{view="lab";draw()});
  const w=el("button",`الأسئلة الخاطئة (${S.wrong.length})`,"wide",()=>start("الأسئلة الخاطئة",S.wrong));
  w.disabled=!S.wrong.length;
  return;
@@ -299,7 +307,7 @@ r.ids.forEach((q,k)=>{
 }
 function lab(){
  el("button","الرئيسية","",home);
- el("h1","معمل الـ Stack والـ Queue");
+ el("h1","معمل الـ Stack والـ Queue والـ Tree");
  let next=1;
  for(const [title,add,del,isStack] of [["Stack (آخر داخل أول خارج)","push","pop",true],["Queue (أول داخل أول خارج)","enqueue","dequeue",false]]){
   const items=[];
@@ -315,6 +323,49 @@ function lab(){
    msg.textContent=`${del}() طلّعت ${d.textContent}`;
   }));
  }
+ tree();
+}
+function tree(){
+ el("h2","Binary Search Tree (الأصغر شمال والأكبر يمين)");
+ const box=el("div","","bst"),inp=el("input",""),row=el("div","","nav"),row2=el("div","","nav"),msg=el("p","اكتب رقم من 1 لـ 99، أو سيب الخانة فاضية لرقم عشوائي.","ex");
+ inp.type="number";inp.placeholder="الرقم";
+ let root=null,run=0;
+ const info=el("p","","ex");
+ const level=()=>{const q=root?[root]:[],out=[];while(q.length){const t=q.shift();out.push(t.v);if(t.l)q.push(t.l);if(t.r)q.push(t.r)}return out};
+ const leaves=t=>!t?[]:!t.l&&!t.r?[t.v]:[...leaves(t.l),...leaves(t.r)];
+ const add=(t,v)=>{if(!t)return{v};if(v<t.v)t.l=add(t.l,v);else if(v>t.v)t.r=add(t.r,v);return t};
+ const del=(t,v)=>{if(!t)return t;if(v<t.v)t.l=del(t.l,v);else if(v>t.v)t.r=del(t.r,v);else{if(!t.l)return t.r;if(!t.r)return t.l;let m=t.r;while(m.l)m=m.l;t.v=m.v;t.r=del(t.r,m.v)}return t};
+ const walk=(t,type,out=[])=>{if(!t)return out;if(type==="preorder")out.push(t.v);walk(t.l,type,out);if(type==="inorder")out.push(t.v);walk(t.r,type,out);if(type==="postorder")out.push(t.v);return out};
+ const height=t=>t?1+Math.max(height(t.l),height(t.r)):-1;
+ function show(lit=[]){
+  const all=walk(root,"inorder"),w=Math.max(all.length,7)*44;let lines="",nodes="";
+  (function place(t,d,from){
+   if(!t)return;const x=(all.indexOf(t.v)+.5+(7-Math.min(all.length,7))/2)*44,y=26+d*60;
+   if(from)lines+=`<line x1="${from[0]}" y1="${from[1]}" x2="${x}" y2="${y}"/>`;
+   nodes+=`<g class="${lit.includes(t.v)?"lit":""}"><circle cx="${x}" cy="${y}" r="19"/><text x="${x}" y="${y+5}">${t.v}</text></g>`;
+   place(t.l,d+1,[x,y]);place(t.r,d+1,[x,y]);
+  })(root,0);
+  box.innerHTML=`<svg width="${w}" height="${Math.max(height(root)+1,3)*60}">${lines}${nodes}</svg>`;
+  info.textContent=root?`الجذر: ${root.v}، عدد العقد: ${all.length}، الارتفاع: ${height(root)} (ارتفاع الجذر لوحده 0)، الأوراق (${leaves(root).length}): ${leaves(root).join(" , ")}، أصغر قيمة: ${all[0]}، أكبر قيمة: ${all[all.length-1]}`:"الشجرة فاضية.";
+ }
+ const play=(list,label)=>{const me=++run;list.forEach((v,k)=>setTimeout(()=>{if(me!==run)return;show(list.slice(0,k+1));msg.textContent=label+list.slice(0,k+1).join(" ← ")},k*600))};
+ const value=()=>{const v=Number(inp.value);inp.value="";return v};
+ row.append(el("button","إضافة","main",()=>{
+  const have=walk(root,"inorder");if(have.length>=15){msg.textContent="كفاية 15 عقدة علشان الرسم يفضل واضح.";return}
+  let v=value();if(!v){do v=1+Math.floor(Math.random()*99);while(have.includes(v))}
+  if(v<1||v>99||!Number.isInteger(v)||have.includes(v)){msg.textContent="اختار رقم صحيح جديد من 1 لـ 99.";return}
+  run++;root=add(root,v);show([v]);msg.textContent=`اتضاف ${v} وارتفاع الشجرة ${height(root)}`;
+ }),el("button","بحث","",()=>{
+  const v=value(),path=[];let t=root;while(t){path.push(t.v);if(v===t.v)break;t=v<t.v?t.l:t.r}
+  if(!v){msg.textContent="اكتب الرقم اللي بتدور عليه.";return}
+  play(path,t?`لقينا ${v} بعد ${path.length} مقارنة: `:`${v} مش موجود: `);
+ }),el("button","حذف","",()=>{
+  const v=value();if(!walk(root,"inorder").includes(v)){msg.textContent="اكتب رقم موجود في الشجرة.";return}
+  run++;root=del(root,v);show();msg.textContent=`اتحذف ${v}`;
+ }));
+ for(const type of ["inorder","preorder","postorder"])row2.append(el("button",type,"",()=>play(walk(root,type),type+": ")));
+ row2.append(el("button","level order (BFS)","",()=>play(level(),"level order: ")));
+ [50,30,70,20,40].forEach(v=>root=add(root,v));show();
 }
 setInterval(()=>{
  const r=S.run;
