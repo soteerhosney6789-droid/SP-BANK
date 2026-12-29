@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>بنك أسئلة هياكل البيانات</title>
+<title>StackUp | بنك أسئلة هياكل البيانات</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%234f46e5%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2243%22%20width%3D%2240%22%20height%3D%229%22%20rx%3D%224.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2231%22%20width%3D%2240%22%20height%3D%229%22%20rx%3D%224.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2213%22%20width%3D%2228%22%20height%3D%2213%22%20rx%3D%225%22%20fill%3D%22%2322d3ee%22%20transform%3D%22rotate%28-8%2032%2019%29%22/%3E%3C/svg%3E">
 <meta name="claude:search" content="Arabic quiz site for data structures exam practice with English multiple-choice questions. Pick an exam, answer, see the correct answer with an Arabic explanation, and retry wrong ones.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -85,6 +86,9 @@ button,.q,.ex{backdrop-filter:blur(12px)}
 .ex.alarm{background:linear-gradient(135deg,#dc2626,#9f1239);color:#fff;border:2px solid #fecaca;border-radius:16px;text-align:center;font-weight:600;box-shadow:0 0 28px #ef4444aa;animation:shake .4s}
 .alarm strong{display:block;font-size:2rem;font-weight:800;line-height:1.4;direction:ltr}
 .lab.full{border-color:#ef4444;box-shadow:0 0 22px #ef4444aa;animation:shake .4s}
+.brand{display:flex;direction:ltr;justify-content:flex-end;align-items:center;gap:.6rem}
+.brand svg{width:3.2rem;height:3.2rem;flex:none;border-radius:16px;box-shadow:0 0 0 2px #ffffff66}
+.brand h1{margin:0}
 .line b{animation-name:slide;flex:0 0 calc((100% - 30px)/6);min-width:0}
 .lab b.out{transition:.35s;opacity:0;transform:translateY(-50px)}
 .line b.out{transform:translateX(-60px)}
@@ -262,13 +266,17 @@ function home(){if(history.state&&history.state.p)history.back();else{view="home
 // زرار الرجوع في الموبايل يرجّع للقائمة الرئيسية
 addEventListener("popstate",e=>{view=(e.state&&e.state.p)||"home";if(view==="quiz"&&!S.run)view="home";draw()});
 
-function draw(){
+let lastScreen="";
+// الصفحة تفضل مكانها طول ما إنت في نفس السؤال
+function draw(){const y=scrollY,now=view+(view==="quiz"&&S.run?":"+S.run.name+":"+S.run.i:""),same=now===lastScreen;lastScreen=now;
+render();if(same)scrollTo({top:y,behavior:"instant"})}
+function render(){
 app.textContent="";scrollTo(0,0);
 if(view!=="home"&&!(history.state&&history.state.p===view))history.pushState({p:view},"");
 const r=S.run;
 if(view==="lab")return lab();
 if(view==="home"){
- el("div","","hero").innerHTML=`<div><h1>بنك أسئلة هياكل البيانات</h1><p>${SETS.all[1].length} سؤال بالإجابة والتفسير</p></div><div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
+ el("div","","hero").innerHTML=`<div><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#4f46e5"/><rect x="12" y="43" width="40" height="9" rx="4.5" fill="#fff" opacity=".55"/><rect x="12" y="31" width="40" height="9" rx="4.5" fill="#fff" opacity=".8"/><rect x="18" y="13" width="28" height="13" rx="5" fill="#22d3ee" transform="rotate(-8 32 19)"/></svg><h1 dir="ltr">StackUp</h1></div><p>بنك أسئلة هياكل البيانات</p><p>${SETS.all[1].length} سؤال بالإجابة والتفسير</p></div><div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
  if(r&&r.i<r.ids.length)el("button",`كمّل: ${r.name} (سؤال ${r.i+1} من ${r.ids.length})`,"wide main",()=>{view="quiz";draw()});
  const g=el("div","","grid");
  for(const [name,ids] of ["s1","s2","s3","f4","f22","f25","mid","all"].map(k=>SETS[k])){
