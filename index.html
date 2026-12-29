@@ -252,10 +252,13 @@ function el(tag,text,cls,click){const e=document.createElement(tag);e.textConten
 function start(name,ids){const mix=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 S.run={name,ids:S.shuffle?mix([...ids]):[...ids],i:0,ans:[],t:0};
 if(S.shuffle)S.run.ord=S.run.ids.map(id=>{const all=[...Q[id][1].keys()],end=k=>/none|all|both/i.test(Q[id][1][k]);return [...mix(all.filter(k=>!end(k))),...all.filter(end)]});view="quiz";save();draw()}
-function home(){view="home";draw()}
+function home(){if(history.state&&history.state.p)history.back();else{view="home";draw()}}
+// زرار الرجوع في الموبايل يرجّع للقائمة الرئيسية
+addEventListener("popstate",e=>{view=(e.state&&e.state.p)||"home";if(view==="quiz"&&!S.run)view="home";draw()});
 
 function draw(){
 app.textContent="";scrollTo(0,0);
+if(view!=="home"&&!(history.state&&history.state.p===view))history.pushState({p:view},"");
 const r=S.run;
 if(view==="lab")return lab();
 if(view==="home"){
@@ -393,6 +396,7 @@ let t0=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
 try{t0=localStorage.getItem("ds-theme")||t0}catch(e){}
 theme(t0);
 tb.onclick=()=>{const t=root.dataset.theme==="dark"?"light":"dark";theme(t);try{localStorage.setItem("ds-theme",t)}catch(e){}};
+if(history.state&&history.state.p&&(history.state.p!=="quiz"||S.run))view=history.state.p;
 draw();
 </script>
 <canvas id="fx" aria-hidden="true"></canvas>
