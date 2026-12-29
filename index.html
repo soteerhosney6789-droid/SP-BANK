@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بنك أسئلة هياكل البيانات</title>
+<meta name="claude:search" content="Arabic quiz site for data structures exam practice with English multiple-choice questions. Pick an exam, answer, see the correct answer with an Arabic explanation, and retry wrong ones.">
+<style>
+:root{color-scheme:light;--bg:#eef2f6;--card:#fff;--ink:#14233b;--mute:#566580;--line:#cbd5e3;--acc:#2447b5;--on:#fff;--ok:#12734a;--okbg:#e0f4ea;--no:#b3261e;--nobg:#fce8e6;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1726;--card:#18233a;--ink:#e8eefa;--mute:#9fadc8;--line:#33415e;--acc:#8ea8ff;--on:#0f1726;--ok:#6fdcab;--okbg:#123528;--no:#ff9d96;--nobg:#3d1c1d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1726;--card:#18233a;--ink:#e8eefa;--mute:#9fadc8;--line:#33415e;--acc:#8ea8ff;--on:#0f1726;--ok:#6fdcab;--okbg:#123528;--no:#ff9d96;--nobg:#3d1c1d}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,Tahoma,sans-serif}
+main{max-width:40rem;margin:auto;padding:1rem}
+h1{font-size:1.5rem}
+button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:.6rem .9rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc)}
+.wide{display:block;width:100%;margin:.5rem 0;text-align:start}
+.main{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.top{display:flex;justify-content:space-between;gap:.5rem;align-items:center;color:var(--mute)}
+progress{width:100%;accent-color:var(--acc)}
+.q{direction:ltr;text-align:left;unicode-bidi:plaintext;font-weight:600;white-space:pre-wrap}
+.o{direction:ltr;text-align:left}
+.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+button:disabled{cursor:default}
+.ex{background:var(--card);border-inline-start:4px solid var(--acc);padding:.6rem .9rem;margin:.8rem 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// [question, options, correct index, explanation]
+const Q=[
+["#define SIZE 11\nstruct STACK {int arr[SIZE]; int top = -1;}\nWhat is the maximum value of top that does not cause overflow?",["11","10","9","8"],1,"الفهارس من 0 إلى 10، فأقصى قيمة لـ top هي SIZE-1 = 10."],
+["Which one of the following is NOT a type of Queue?",["Ordinary Queue","Priority Queue","Single ended Queue","Double ended Queue"],2,"مفيش نوع اسمه Single ended Queue؛ الطابور العادي له طرفين."],
+["The best way to find an item in an unsorted collection implemented using a dynamic array is with …",["Binary search","Linear search","Direct search","Random search"],1,"البيانات غير مرتبة، فلا يصلح البحث الثنائي ونفحص العناصر بالترتيب."],
+["An ordered list contains {1,3,7,9,10,20,42,89,97,145}. Using binary search to look up 89, how many items are examined?",["2","3","4","5"],0,"نفحص المنتصف 10 (فهرس 4)، ثم منتصف الباقي وهو 89. يعني عنصرين."],
+["The data structure that uses probability to ensure efficient performance is …",["Dynamic array","Sorted array","Linked list","Skip list"],3,"الـ Skip list بتحدد مستويات العقد عشوائياً."],
+["The root of a tree has no …",["ancestors","descendants","children","None of the above"],0,"الجذر أعلى عقدة، فليس له أسلاف."],
+["A data structure in which elements can be inserted or deleted at/from both ends is …",["Queue","Circular queue","Deque","Priority queue"],2,"Deque = طابور مزدوج الطرفين."],
+["A queue where all elements have equal priority is a … data structure",["ILFO","LIFO","FIFO","FILO"],2,"لو الأولويات متساوية يخرج الأقدم أولاً."],
+["What is the value of the postfix expression: 6 3 2 4 + - * ?",["1","20","40","-18"],3,"2+4=6 ثم 3-6=-3 ثم 6×-3=-18."],
+["The children of the same parent are called …",["adjacent node","leaf node","siblings","non-leaf node"],2,"أبناء نفس الأب إخوة (siblings)."],
+["Trying to remove an element from an empty stack is called …",["Underflow","Empty collections","Overflow","Garbage Collection"],0,"الحذف من فارغ Underflow، والإضافة على ممتلئ Overflow."],
+["In which search strategy are the potential paths investigated simultaneously?",["Depth-first search","Breadth-first search","Binary search","Linear search"],1,"BFS بيتوسع في كل المسارات مستوى بمستوى."],
+["Which of the following are examples of linear data structures?",["Arrays","Stacks","Queues","All of the above"],3,"الثلاثة عناصرها مرتبة واحداً بعد الآخر."],
+["The data structure that provides a fast implementation of all three Bag operations is …",["Dynamic array","Sorted array","Skip list","Linked list"],2,"الإضافة والحذف والبحث في Skip list متوسطها O(log n)."],
+["In practice, the most useful tree traversal is …",["preorder","inorder","postorder","levelorder"],1,"inorder بيطلع عناصر شجرة البحث الثنائية مرتبة."],
+["Which of the following is commonly used to perform a depth-first search?",["Stack","Queue","Tree","Linked list"],0,"DFS يرجع لآخر تفرع أولاً، وده سلوك الـ Stack."],
+["Which data structures are frequently used in function calls?",["Stacks","Queues","Trees","Linked lists"],0,"آخر دالة اتنادت هي أول دالة ترجع (call stack)."],
+["Which of the following are a good example of a recursive data structure?",["Stacks","Queues","Linked lists","Trees"],3,"كل فرع في الشجرة هو شجرة. (القوائم المتصلة ممكن تتعرف تعاودياً برضه، لكن المقصود Trees.)"],
+["Using the usual stack algorithm to convert 4+3*(6*3-12) to postfix, what is the maximum number of symbols on the stack at one time?",["2","3","4","5 or more"],2,"أقصى محتوى: + * ( * يعني 4 رموز."],
+["What is the worst-case runtime of searching for a value in a linked list?",["O(1)","O(log n)","O(n)","O(n log n)"],2,"ممكن نمر على كل العقد."],
+["Deque.addFront(10); addBack(30); addFront(20); addBack(40); removeFront(); addFront(50); removeBack(); removeFront(); display();\nWhat is displayed from front to rear?",["10, 20","10, 30","20, 30","None of the above"],1,"[20,10,30,40] ← بعد الحذف والإضافة [50,10,30,40] ← حذف الخلف ثم الأمام يتبقى 10, 30."],
+["A normal queue implemented using an array of size MAX_SIZE gets full when …",["Rear = MAX_SIZE – 1","Rear = front","Front = rear + 1","Front = (rear + 1) mod MAX_SIZE"],0,"في الطابور الخطي يمتلئ لما rear يوصل لآخر فهرس."],
+["The best way to find an item in a sorted list implemented using an array is with … search",["Direct","Random","Binary","Linear"],2,"البحث الثنائي O(log n) لأن القائمة مرتبة."],
+["… are extensively used in multi-user OS for the management of shared resources.",["Stacks","Queues","Linked lists","Trees"],1,"الطلبات بتتخدم بالدور."],
+["The numbers 7, 5, 1, 8, 3, 6, 0, 9, 4, 2 are inserted into an empty binary search tree. What is the inorder traversal?",["0,1,2,3,4,5,6,7,8,9","0,2,4,3,1,6,5,9,8,7","7,5,1,0,3,2,4,6,8,9","None of the above"],0,"inorder لشجرة البحث الثنائية دايماً مرتب تصاعدياً."],
+["A full binary tree with a height of 10 will have … leaves.",["1023","1024","2048","None of the above"],1,"الأوراق = 2^10 = 1024 (ارتفاع الجذر 0)."],
+["Which of the following are usually used by compilers to parse programs?",["Stacks","Queues","Trees","Linked lists"],2,"المترجم يبني parse tree. (بيستخدم Stack كمان، لكن إجابة الامتحان Trees.)"],
+["Entries in a stack are “ordered”. What does this mean?",["A collection of stacks is sortable.","Stack entries may be compared with the ‘<’ operation.","There is a sequential entry that is one by one.","The entries are stored in a linked list."],2,"المقصود ترتيب الدخول واحد بعد الآخر، مش ترتيب القيم."],
+["What is the worst-case runtime of searching for a value in a binary search tree?",["O(1)","O(log n)","O(n)","O(n log n)"],2,"لو الشجرة مائلة تبقى كأنها قائمة."],
+["The minimum number of fields in each node of a doubly-linked list is …",["1","2","3","None of the above"],2,"بيانات ومؤشر للسابق ومؤشر للتالي."],
+["A full binary tree with a height of 10 will have a total of … nodes.",["1024","2047","2048","None of the above"],1,"2^11 - 1 = 2047."],
+["In the usual balanced-parentheses algorithm, what is the maximum number on the stack when analyzing (()(())(())) ?",["1","2","3","4 or more"],2,"أقصى عمق تداخل 3."],
+["Which of the following operations is not supported by a queue?",["Inserting element at rear","Removing element from front","Removing element from middle","None of the above"],2,"الطابور يضيف من الخلف ويحذف من الأمام فقط."],
+["Which is used to represent hierarchical relationships among its elements?",["Queue","Stack","Linked list","Tree"],3,"الشجرة فيها آباء وأبناء."],
+["Which of the following is an infix expression?",["A+B*C","+A*BC","ABC+*","None of the above"],0,"في infix المعامل بين العنصرين."],
+["If '1', '2', '3', '4' are added to a stack, what is the order of removal?",["1234","2134","4321","None of the above"],2,"LIFO: آخر داخل أول خارج."],
+["What is the value of the Polish expression: + - * 3 2 / 8 4 1 ?",["4","5","12","None of the above"],1,"3×2=6 و8÷4=2 ثم 6-2=4 ثم 4+1=5."],
+["The process of removing an element from a stack is called …",["Create","Push","Pop","Evaluation"],2,"Push للإضافة و Pop للحذف."],
+["If a stack is implemented using a linked list, which node is the top?",["First node","Second node","Last node","None of the above"],0,"الإضافة والحذف من الأول بيتموا في O(1)."],
+["Which statement about a Binary Tree is NOT correct?",["Every binary tree has at least one node","Every non-empty tree has exactly one root node","Every node has at most two children","Every non-root node has exactly one parent"],0,"الشجرة الثنائية ممكن تكون فارغة."]];
+Q.push([Q[20][0],["10, 20","20, 30","30, 10","None of the above"],3,"الناتج 10, 30 وهو مش موجود في الاختيارات."]);
+const n=a=>a.map(x=>x-1);
+const SETS={
+f22:["فاينل 2022",n([7,8,9,10,11,3,4,17,26,22,23,18,19,20,24,25,27,28,29,30,13,31,32,5,6,12,14,15,16,41])],
+f4:["ملف 4",[...Array(40).keys()]],
+all:["كل الملفات مرة واحدة (بدون تكرار)",[...Array(40).keys()]]};
+
+const A=(q,o,c,e)=>Q.push([q,o.split("|"),c,e])-1;
+const bal=A("Which data structure is required to check for balanced parentheses?","Queue|Stack|Tree|Array",1,"كل قوس مقفول يطابق آخر قوس مفتوح (LIFO)."),
+two=A("How many stacks are required to implement a queue?","1|2|3|4",1,"Stack للإدخال والتاني للإخراج فيتعكس الترتيب."),
+nt=A("Which point is NOT true about linked lists?","Random access is not allowed|Access of elements takes less time|Dynamic allocation|Easy to insert and delete",1,"الوصول لعنصر O(n) لأنه بالترتيب."),
+ifr=A("To add an element to a stack implemented using a linked list we use …","InsertFront|InsertLast|InsertAtPos",0,"قمة الـ Stack هي أول عقدة."),
+rem=A("Which is NOT a queue ADT operation?","clear()|isEmpty()|getFront()|remove()",3,"الحذف في الطابور اسمه dequeue."),
+pop=A("… function is used to remove an element from a stack","push|pop|enqueue|dequeue",1,"pop تحذف عنصر القمة."),
+pd=A("In a priority queue, dequeue removes an item at … of the queue","Front|Rear|Both front and rear|Based on priority",3,"يخرج صاحب الأولوية الأعلى. (ورقة فاينل 2025 متعلّم فيها Front.)"),
+pe=A("In a priority queue, enqueue adds an item at … of the queue","Front|Rear|Both front and rear|Based on priority",3,"حسب إجابة الامتحان: مكانه بيتحدد بأولويته."),
+f2=A("The minimum number of fields in each node of a singly (or tailed) linked list is …","1|2|3|infinite",1,"data و next. الـ tail مؤشر للقائمة نفسها مش للعقدة."),
+tr=A("Which is NOT an example of a linear data structure?","Stack|Queue|Array|Tree",3,"الشجرة هرمية."),
+un=A("Deleting from an empty linked list is called …","Underflow|Garbage collection|Overflow",0,"الحذف من فارغ Underflow."),
+cq=A("The correct way to increment rear in a circular queue is …","rear=rear+1|rear=(rear+1)%max|rear=(rear%max)+1",1,"باقي القسمة يرجّع rear للبداية."),
+tail=A("In a linked list queue, a new element is inserted at the …","head|tail|middle",1,"الإضافة من الذيل والحذف من الرأس."),
+ch=A("Maximum number of children of a node in a binary tree?","1|2|3|4",1,"Binary يعني اتنين على الأكثر."),
+rv=A("The most appropriate data structure for reversing a word is …","Stack|Queue|Graph|Tree",0,"الحروف تخرج بعكس ترتيب دخولها."),
+cl=A("Patients served first come, first served need a …","Stack|Queue|Tree|Graph",1,"الطابور FIFO."),
+enq=A("The function used to add an element to a queue is …","push|pop|enqueue|dequeue",2,"enqueue تضيف من الخلف."),
+em=A("The simple queue will be empty if …","front>rear|front<rear|front=rear|front=0",0,"لما front يعدّي rear مفيش عناصر."),
+inc=A("In the dequeue function of a queue we increment …","both front and rear|front|rear",1,"الحذف من الأمام."),
+s100=A("Array stack of size 100: how many elements can be added before overflow (no deletions)?","can't be determined|99|101|100",3,"السعة كلها 100."),
+df=A("To delete an element from a linked list queue or stack we use …","deleteAtPos|deleteLast|deleteFront",2,"الحذف من أول عقدة O(1)."),
+p39=A("Value of the postfix expression: 13 3 2 4 + - *","-39|39|26|-26",0,"2+4=6، 3-6=-3، 13×-3=-39."),
+arr=A("How can we initialize an array in C++?","int arr(2)=(1,2,3)|int arr[2]=(1,2,3)|int arr(2)={1,2,3}|int arr[2]={1,2,3}",3,"الأقرب للصح، لكن انتبه: الكود ده خطأ فعلياً لأن 3 عناصر أكتر من الحجم 2. الصح int arr[3]."),
+lifo=A("… is a LIFO data structure","Array|Linked list|Queue|Stack",3,"آخر داخل أول خارج."),
+f3=A("Minimum number of fields in each node of a tailed doubly linked list?","1|2|3|infinite",2,"data و prev و next.");
+const DQ="Deque: addFront(SH), addBack(HI), addFront(RE), addBack(KH), removeFront(), removeBack()\n",DE="بعد الإضافة RE,SH,HI,KH وبعد الحذف SH,HI.";
+const lf=A("In … linked list we link the last node back to the first","Single|Doubly|Tailed|Circular",3,"الدائرية آخرها يشاور على أولها."),
+enc=A("An … is a packaging, placing items into a unit","Abstraction|Encapsulation|Module|Interface",1,"التغليف بيجمع البيانات والعمليات في وحدة."),
+ll=A("In … data structure, elements are connected through a series of nodes","Graph|tree|linked list|array",2,"كل عقدة تشاور على اللي بعدها."),
+gr=A("In … each node is called a vertex, connected through edges","Stack|Queue|Tree|Graph",3,"Graph = vertices و edges."),
+lastEl=A("… function is used to get the last added element in a stack","push|top|display|pop",1,"top ترجّعه من غير حذف.");
+const S2=[ifr,f3,A("… removes the element at a specified location from a non-empty list","get|removeAt|replace|remove",1,"removeAt بتاخد الموضع."),tail,lf,
+A(DQ+"Display front to rear?","RE, KH, SH|SH, KH, RE|SH, HI|RE, SH",2,DE),pop,tr,pd,
+A("Displaying a tree gives 11 15 20 25 27 30 35 and the root is 25. The traversal is …","postorder|inorder|preorder",1,"الناتج مرتب والجذر في النص."),
+A("… is a tree node with no children","Leaf|Ancestor|Sibling|Descendant",0,"الورقة ملهاش أبناء."),ch,cq,
+A(DQ+"Value at front?","RE|SH|KH|HI",1,DE),A(DQ+"Number of elements?","3|4|2|can't be determined",2,DE),enc,ll,
+A("If front = rear, the number of elements in the queue is …","two|three|one|can't be determined",2,"في طابور المصفوفة العدد rear-front+1 = 1."),gr,
+A("… is suitable for large list sizes","Linear search|Binary search|Both",1,"O(log n) بس القائمة لازم تكون مرتبة."),
+A("Which is NOT a Stack ADT operation?","push|isFull|isEmpty|pop",1,"isFull خاصة بالمصفوفة. السؤال ده راجعه مع المحاضرة."),
+A("The simple queue will be empty if …","front = -1|front = rear|front < rear|front > rear - 1",0,"أصح اختيار متاح هو -1 (القيمة الابتدائية). الاختيارات ملتبسة فراجعه."),
+10,lastEl,A("A linked list overflows when …","adding to a full linked list|deleting from an empty one|never overflows",2,"ملهاش حجم ثابت (نظرياً لحد ما الذاكرة تخلص)."),
+A("The second element of an array list contains the key. How many comparisons were performed to find it?","two|can't be determined|three|one",0,"بحث خطي: العنصر الأول ثم التاني."),df,
+A("Linear search on an array of size 10 needs on average … comparisons","10|9|4|5",3,"حوالي n/2 (بالدقة 5.5).")];
+const S1=[bal,10,em,inc,ifr,pd,tr,6,s100,tail,rem,df,p39,nt,pop,arr,lifo,f2];
+const S5=[bal,two,nt,6,ifr,5,rem,pop,pd,pe,f2,tr,un,1,cq,tail,ch,rv,cl,enq];
+const mid=[A("Value of: + * 2 + / 14 2 5 1","27|25|17|29",1,"14÷2=7، 7+5=12، 2×12=24، 24+1=25."),cq,pd,
+A("Value of: 2 10 + 9 5 - /","-3|3|-4|4",1,"12÷4=3."),lifo,lastEl,
+A("Circular queue of size 4: enqueue A, RE, B; dequeue three times; enqueue Sh, KH. What is the first element?","B|RE|KH|Sh",3,"القديم كله اتحذف وأول جديد Sh."),
+A("Value of: 2 10 + 9 6 - /","4|-3|3|-4",0,"12÷3=4."),enc,
+A("Value of: 7 4 -3 * 1 5 + / *","14|-28|28|-14",3,"-3 هنا عدد سالب: 4×-3=-12، ÷6=-2، ×7=-14."),
+A("Array stack of size 10: how many elements can be added before overflow?","9|can't be determined|11|10",3,"السعة 10."),10,
+A("Array queue: enqueue A, B; dequeue; enqueue F, H; dequeue 4 times; enqueue S, H, K. Number of elements?","3|4|7|5",0,"أول 3 حذف يفضّوا الطابور والرابع مفيش حاجة يحذفها، ثم 3 إضافات."),
+A("Pop removes the … element of the stack","middle|top|random|index",1,"من القمة."),pe,cl,ll,
+A("In … data structures, elements are arranged in sequence one after the other","Both|Non-linear|Linear",2,"ده تعريف الخطية."),gr,
+A("Which is a primitive data type?","Tree|int|Queue|Stack",1,"int نوع أساسي في اللغة.")];
+mid[15]=A("Access to shared resources (e.g. a printer) is an application of …","Stack|Graph|Tree|Queue",3,"الطلبات بالدور.");
+const S3=[A("Array stack: int top = ___ ; what is the initial value?","-1|0|10|9",0,"-1 يعني فاضي."),9,
+A("A queue where all elements have equal priority is a … structure","LILO|LIFO|FILO|None",0,"LILO هي نفسها FIFO."),
+A("Value of the postfix: 2 3 + 4 5 6 - - *","19|21|25|None",2,"5، ثم 5-6=-1، 4-(-1)=5، 5×5=25."),2,
+A("Binary search on 888 ordered elements examines at most …","9|10|11|None",1,"2^9=512 و 2^10=1024، يبقى 10."),
+A("A full binary tree of height 10 has … nodes","1023|1024|2048|None of the above",3,"العدد 2047."),17,12,
+A("h(key)=key mod 7 with linear probing; insert 44,45,79,55,91,86,63. Location of 86?","1|3|5|None",2,"86 mod 7=2، والخانات 2,3,4 مشغولة، فيروح 5."),
+A("Maximum stack size while checking ((()()(()()))) ?","2|3|4|5 or more",2,"أقصى عمق 4."),30,
+A("Binary search trees are always ordered.","True|False",0,"الأصغر شمال والأكبر يمين."),
+A("Time complexity of addBack in a queue is …","O(1)|O(log n)|O(n)|O(n²)",0,"مع مؤشر rear الإضافة ثابتة."),
+A("for(i=1;i<10;i++){addFront(i); addBack(2*i);}\nfor(i=0;i<5;i++){removeFront(); removeBack();}\ncout<<back()*front();","18|32|50|None",1,"يبقى front=4 و back=8."),25,
+A("Which is NOT true about the priority queue?","Different priorities are easily handled|Easy to implement|Deletion is easier|None",2,"حسب إجابة الامتحان: الحذف محتاج إيجاد الأعلى أولوية."),
+A("Insert 30,40,24,58,48,26,11,13 into an empty BST. Postorder?","13,11,26,24,48,40,58,30|13,11,26,24,58,40,48,30|13,11,26,24,48,58,40,30|None",2,"شمال ثم يمين ثم الجذر."),
+A("Which is NOT an application of a stack?","Parenthesis balancing|A single-lane one-way road|Local variables at run time|Compiler syntax analyzer",1,"الطريق ده طابور FIFO."),
+A("Which expressions sometimes need parentheses to force evaluation order?","Prefix|Infix|Postfix|All",1,"prefix و postfix ترتيبهم واضح."),
+A("In an Euler tour, each node is traversed …","once|two times|three times|None",2,"من الشمال ومن تحت ومن اليمين."),two,
+A("A full binary tree with k internal nodes has N = … nodes","2k-1|2k+1|2k|None",1,"الأوراق k+1."),4,5,
+A("A search that pursues a single path to a dead end, then explores alternatives","Depth-first|Breadth-first|Binary|Linear",0,"ده DFS."),14,
+A("Linear queue in an array of size Z: the overflow condition is …","rear = Z-1|rear = Z|rear = front|rear = front+1",0,"آخر فهرس Z-1. (الورقة متعلّم فيها rear = Z.)"),
+A("Which property is obeyed by all three tree traversals?","Right subtrees before left|Left subtrees before right|Root before left|Root before right",1,"الشمال دايماً قبل اليمين."),
+A("Stack of size 5: push4,push3,pop,push7,push6,pop,push5,push8,pop,push9,push10,pop,push11,top,push13, then several pops. What happens?","Runs smoothly|Underflow|Overflow|None",2,"push13 بتيجي والـ Stack فيه 5 عناصر.")];
+SETS.f25=["فاينل 2025",S5];SETS.mid=["الميدترم",mid];SETS.s1=["ملف 1",S1];SETS.s2=["ملف 2",S2];SETS.s3=["ملف 3",S3];
+delete SETS.all;SETS.all=["كل الملفات مرة واحدة",[...Q.keys()].filter(i=>i!==40)];
+const KEY="ds-quiz";
+let S={run:null,wrong:[]};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById("app");
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+let view="home";
+
+function el(tag,text,cls,click){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(click)e.onclick=click;app.append(e);return e}
+function start(name,ids){S.run={name,ids:[...ids],i:0,ans:[],t:0};view="quiz";save();draw()}
+function home(){view="home";draw()}
+
+function draw(){
+app.textContent="";scrollTo(0,0);
+const r=S.run;
+if(view==="home"){
+ el("h1","بنك أسئلة هياكل البيانات");
+ if(r&&r.i<r.ids.length)el("button",`كمّل: ${r.name} (سؤال ${r.i+1} من ${r.ids.length})`,"wide main",()=>{view="quiz";draw()});
+ for(const [name,ids] of Object.values(SETS))el("button",`${name}: ${ids.length} سؤال`,"wide",()=>start(name,ids));
+ const w=el("button",`الأسئلة الخاطئة (${S.wrong.length})`,"wide",()=>start("الأسئلة الخاطئة",S.wrong));
+ w.disabled=!S.wrong.length;
+ return;
+}
+if(r.i>=r.ids.length){
+ const good=r.ids.filter((id,k)=>r.ans[k]===Q[id][2]).length, bad=r.ids.filter((id,k)=>r.ans[k]!==Q[id][2]);
+ el("h1","خلصت "+r.name);
+ el("p",`النتيجة: ${Math.round(good*100/r.ids.length)}%`);
+ el("p",`صح: ${good}، غلط: ${bad.length}`);
+ el("p","الوقت اللي أخدته (دقيقة:ثانية): "+fmt(r.t));
+ if(bad.length)el("button",`حل الأسئلة الغلط بس (${bad.length})`,"wide main",()=>start("الأسئلة الخاطئة",bad));
+ el("button","الصفحة الرئيسية","wide",home);
+ return;
+}
+const id=r.ids[r.i],[q,opts,c,ex]=Q[id],a=r.ans[r.i],done=a!==undefined;
+const top=el("div","","top");
+top.innerHTML=`<button>الرئيسية</button><span>سؤال ${r.i+1} من ${r.ids.length}</span><span id="clock">${fmt(r.t)}</span>`;
+top.firstChild.onclick=home;
+const p=el("progress","");p.max=r.ids.length;p.value=r.i+(done?1:0);
+el("p",q,"q");
+opts.forEach((o,k)=>{
+ const b=el("button",o,"wide o"+(done&&k===c?" ok":done&&k===a?" no":""),()=>{
+  r.ans[r.i]=k;
+  S.wrong=S.wrong.filter(x=>x!==id);
+  if(k!==c)S.wrong.push(id);
+  save();draw();
+ });
+ b.disabled=done;
+});
+if(done){
+ el("p",a===c?"✓ إجابة صح":"✗ إجابة غلط، الصح: "+opts[c],a===c?"ex ok":"ex no").dir="auto";
+ el("p",ex,"ex");
+ el("button",r.i+1<r.ids.length?"السؤال التالي":"اعرض النتيجة","wide main",()=>{r.i++;save();draw()});
+}
+}
+setInterval(()=>{
+ const r=S.run;
+ if(view!=="quiz"||document.hidden||!r||r.i>=r.ids.length)return;
+ r.t++;save();
+ const c=document.getElementById("clock");if(c)c.textContent=fmt(r.t);
+},1000);
+draw();
+</script>
+</body>
+</html>
