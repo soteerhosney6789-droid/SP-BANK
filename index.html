@@ -219,6 +219,11 @@ if(view==="home"){
  el("button","✍️ أسئلة المقال وناتج الكود ("+ESSAY.length+")","wide",()=>{view="essay";draw()});
  const w=el("button",`الأسئلة الخاطئة (${S.wrong.length})`,"wide",()=>start("الأسئلة الخاطئة",S.wrong));
  w.disabled=!S.wrong.length;
+ const z=el("button","🗑️ صفّر اللي حليته","wide",()=>{
+  if(!confirm("متأكد؟ هيتمسح كل اللي حليته، والنتايج، والأسئلة الغلط."))return;
+  Object.assign(S,{run:null,wrong:[],solved:[],best:{}});save();draw();
+ });
+ z.disabled=!(S.run||S.wrong.length||(S.solved||[]).length||Object.keys(S.best||{}).length);
  return;
 }
 if(r.i>=r.ids.length){
