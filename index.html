@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>StackUp | بنك أسئلة هياكل البيانات</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%234f46e5%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2243%22%20width%3D%2240%22%20height%3D%229%22%20rx%3D%224.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2231%22%20width%3D%2240%22%20height%3D%229%22%20rx%3D%224.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2213%22%20width%3D%2228%22%20height%3D%2213%22%20rx%3D%225%22%20fill%3D%22%2322d3ee%22%20transform%3D%22rotate%28-8%2032%2019%29%22/%3E%3C/svg%3E">
-<meta name="claude:search" content="Arabic quiz site for data structures exam practice with English multiple-choice questions. Pick an exam, answer, see the correct answer with an Arabic explanation, and retry wrong ones.">
+<title>بنك أسئلة البرمجة الهيكلية</title>
+<meta name="claude:search" content="Arabic quiz site for structured programming exam practice with English multiple-choice questions. Pick an exam, answer, see the correct answer with an Arabic explanation, and retry wrong ones.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f3f5fb;--card:#fff;--ink:#161b33;--mute:#5d6684;--line:#dde2f0;--acc:#4f46e5;--acc2:#0e9aa7;--ok:#0f7a4f;--okbg:#e2f6ec;--no:#c0283a;--nobg:#fde9ec;--sh:0 10px 30px #232a5c14}
@@ -83,13 +82,7 @@ button,.q,.ex{backdrop-filter:blur(12px)}
 .pile{flex-direction:column-reverse;width:9rem;height:17rem;margin:auto;border-top:0}
 .line{height:3.2rem;overflow-x:auto;border-inline:0}
 .lab b{display:grid;place-items:center;flex:none;min-width:3rem;height:2.4rem;border-radius:9px;color:#fff;background:linear-gradient(120deg,#6366f1,#0e9aa7);animation:drop .45s cubic-bezier(.3,1.5,.5,1)}
-.ex.alarm{background:linear-gradient(135deg,#dc2626,#9f1239);color:#fff;border:2px solid #fecaca;border-radius:16px;text-align:center;font-weight:600;box-shadow:0 0 28px #ef4444aa;animation:shake .4s}
-.alarm strong{display:block;font-size:2rem;font-weight:800;line-height:1.4;direction:ltr}
-.lab.full{border-color:#ef4444;box-shadow:0 0 22px #ef4444aa;animation:shake .4s}
-.brand{display:flex;direction:ltr;justify-content:flex-end;align-items:center;gap:.6rem}
-.brand svg{width:3.2rem;height:3.2rem;flex:none;border-radius:16px;box-shadow:0 0 0 2px #ffffff66}
-.brand h1{margin:0}
-.line b{animation-name:slide;flex:0 0 calc((100% - 30px)/6);min-width:0}
+.line b{animation-name:slide}
 .lab b.out{transition:.35s;opacity:0;transform:translateY(-50px)}
 .line b.out{transform:translateX(-60px)}
 @keyframes drop{from{opacity:0;transform:translateY(-90px)}}
@@ -114,145 +107,53 @@ button,.q,.ex{backdrop-filter:blur(12px)}
 @keyframes knob{from{left:3px}}
 @keyframes knoboff{from{left:31px}}
 </style>
+<style>
+textarea{box-sizing:border-box;width:100%;direction:ltr;font:inherit;padding:.7rem;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.sol{white-space:pre-line}
+</style>
+<style>
+.q{position:relative;padding-top:2.8rem}
+.q::before{content:"";position:absolute;top:1rem;left:1.1rem;width:11px;height:11px;border-radius:50%;background:#ff5f57;box-shadow:18px 0 #febc2e,36px 0 #28c840}
+.q,.term code{font-family:ui-monospace,Consolas,Cairo,monospace}
+.ck{color:var(--acc)}.cs{color:var(--ok)}.cn{color:#d97706}
+main{counter-reset:opt}
+.o{counter-increment:opt;display:flex;align-items:center;gap:.8rem}
+.o::before{content:counter(opt,upper-alpha);flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;border:2px solid var(--line);font-weight:800}
+.o.ok::before{content:"✓";background:var(--ok);border-color:var(--ok);color:var(--bg);animation:pop .4s}
+.o.no::before{content:"✗";background:var(--no);border-color:var(--no);color:var(--bg);animation:pop .4s}
+.top~.nav{position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:5;padding:.5rem;border-radius:18px;background:var(--card);backdrop-filter:blur(14px);box-shadow:var(--sh)}
+.mt{display:block;margin:.4rem auto;font-size:.85rem;padding:.3rem .9rem;border-radius:99px}
+.map.off{display:none}
+.term{direction:ltr;background:#0b1020aa;border-radius:14px;padding:.6rem .9rem}
+.term b{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5f57;margin-right:5px}
+.term b:nth-child(2){background:#febc2e}.term b:nth-child(3){background:#28c840}
+.term code{display:block;overflow:hidden;white-space:nowrap;width:23ch;border-right:2px solid #fff;animation:typing 2.2s steps(23),caret .7s step-end infinite}
+@keyframes typing{from{width:0}}
+@keyframes caret{50%{border-color:transparent}}
+@media(max-width:560px){.hero{flex-direction:column;text-align:center}}
+</style>
+<style>
+main{zoom:var(--z,1)}
+.tools{display:flex;gap:.5rem;justify-content:center;margin-top:.6rem}
+.tools button{padding:.2rem .9rem;border-radius:99px;font-weight:800}
+.grid button{display:flex;align-items:center;gap:.8rem;border-inline-start-color:var(--c);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,var(--card)),var(--card) 60%)}
+.grid button:not(:disabled):hover{border-color:var(--c);box-shadow:0 10px 28px color-mix(in srgb,var(--c) 40%,transparent)}
+.ic{flex:none;display:grid;place-items:center;width:3rem;height:3rem;border-radius:14px;background:var(--c);font-size:1.5rem}
+.nm{flex:1;text-align:start;line-height:1.5}
+.dial{flex:none;width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;font-size:.75rem;background:radial-gradient(var(--card) 56%,transparent 58%),conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+</style>
 </head>
 <body>
 <button id="theme"></button>
 <main id="app"></main>
 <script>
 // [question, options, correct index, explanation]
-const Q=[
-["#define SIZE 11\nstruct STACK {int arr[SIZE]; int top = -1;}\nWhat is the maximum value of top that does not cause overflow?",["11","10","9","8"],1,"الفهارس من 0 إلى 10، فأقصى قيمة لـ top هي SIZE-1 = 10."],
-["Which one of the following is NOT a type of Queue?",["Ordinary Queue","Priority Queue","Single ended Queue","Double ended Queue"],2,"مفيش نوع اسمه Single ended Queue؛ الطابور العادي له طرفين."],
-["The best way to find an item in an unsorted collection implemented using a dynamic array is with …",["Binary search","Linear search","Direct search","Random search"],1,"البيانات غير مرتبة، فلا يصلح البحث الثنائي ونفحص العناصر بالترتيب."],
-["An ordered list contains {1,3,7,9,10,20,42,89,97,145}. Using binary search to look up 89, how many items are examined?",["2","3","4","5"],0,"نفحص المنتصف 10 (فهرس 4)، ثم منتصف الباقي وهو 89. يعني عنصرين."],
-["The data structure that uses probability to ensure efficient performance is …",["Dynamic array","Sorted array","Linked list","Skip list"],3,"الـ Skip list بتحدد مستويات العقد عشوائياً."],
-["The root of a tree has no …",["ancestors","descendants","children","None of the above"],0,"الجذر أعلى عقدة، فليس له أسلاف."],
-["A data structure in which elements can be inserted or deleted at/from both ends is …",["Queue","Circular queue","Deque","Priority queue"],2,"Deque = طابور مزدوج الطرفين."],
-["A queue where all elements have equal priority is a … data structure",["ILFO","LIFO","FIFO","FILO"],2,"لو الأولويات متساوية يخرج الأقدم أولاً."],
-["What is the value of the postfix expression: 6 3 2 4 + - * ?",["1","20","40","-18"],3,"2+4=6 ثم 3-6=-3 ثم 6×-3=-18."],
-["The children of the same parent are called …",["adjacent node","leaf node","siblings","non-leaf node"],2,"أبناء نفس الأب إخوة (siblings)."],
-["Trying to remove an element from an empty stack is called …",["Underflow","Empty collections","Overflow","Garbage Collection"],0,"الحذف من فارغ Underflow، والإضافة على ممتلئ Overflow."],
-["In which search strategy are the potential paths investigated simultaneously?",["Depth-first search","Breadth-first search","Binary search","Linear search"],1,"BFS بيتوسع في كل المسارات مستوى بمستوى."],
-["Which of the following are examples of linear data structures?",["Arrays","Stacks","Queues","All of the above"],3,"الثلاثة عناصرها مرتبة واحداً بعد الآخر."],
-["The data structure that provides a fast implementation of all three Bag operations is …",["Dynamic array","Sorted array","Skip list","Linked list"],2,"الإضافة والحذف والبحث في Skip list متوسطها O(log n)."],
-["In practice, the most useful tree traversal is …",["preorder","inorder","postorder","levelorder"],1,"inorder بيطلع عناصر شجرة البحث الثنائية مرتبة."],
-["Which of the following is commonly used to perform a depth-first search?",["Stack","Queue","Tree","Linked list"],0,"DFS يرجع لآخر تفرع أولاً، وده سلوك الـ Stack."],
-["Which data structures are frequently used in function calls?",["Stacks","Queues","Trees","Linked lists"],0,"آخر دالة اتنادت هي أول دالة ترجع (call stack)."],
-["Which of the following are a good example of a recursive data structure?",["Stacks","Queues","Linked lists","Trees"],3,"كل فرع في الشجرة هو شجرة. (القوائم المتصلة ممكن تتعرف تعاودياً برضه، لكن المقصود Trees.)"],
-["Using the usual stack algorithm to convert 4+3*(6*3-12) to postfix, what is the maximum number of symbols on the stack at one time?",["2","3","4","5 or more"],2,"أقصى محتوى: + * ( * يعني 4 رموز."],
-["What is the worst-case runtime of searching for a value in a linked list?",["O(1)","O(log n)","O(n)","O(n log n)"],2,"ممكن نمر على كل العقد."],
-["Deque.addFront(10); addBack(30); addFront(20); addBack(40); removeFront(); addFront(50); removeBack(); removeFront(); display();\nWhat is displayed from front to rear?",["10, 20","10, 30","20, 30","None of the above"],1,"[20,10,30,40] ← بعد الحذف والإضافة [50,10,30,40] ← حذف الخلف ثم الأمام يتبقى 10, 30."],
-["A normal queue implemented using an array of size MAX_SIZE gets full when …",["Rear = MAX_SIZE – 1","Rear = front","Front = rear + 1","Front = (rear + 1) mod MAX_SIZE"],0,"في الطابور الخطي يمتلئ لما rear يوصل لآخر فهرس."],
-["The best way to find an item in a sorted list implemented using an array is with … search",["Direct","Random","Binary","Linear"],2,"البحث الثنائي O(log n) لأن القائمة مرتبة."],
-["… are extensively used in multi-user OS for the management of shared resources.",["Stacks","Queues","Linked lists","Trees"],1,"الطلبات بتتخدم بالدور."],
-["The numbers 7, 5, 1, 8, 3, 6, 0, 9, 4, 2 are inserted into an empty binary search tree. What is the inorder traversal?",["0,1,2,3,4,5,6,7,8,9","0,2,4,3,1,6,5,9,8,7","7,5,1,0,3,2,4,6,8,9","None of the above"],0,"inorder لشجرة البحث الثنائية دايماً مرتب تصاعدياً."],
-["A full binary tree with a height of 10 will have … leaves.",["1023","1024","2048","None of the above"],1,"الأوراق = 2^10 = 1024 (ارتفاع الجذر 0)."],
-["Which of the following are usually used by compilers to parse programs?",["Stacks","Queues","Trees","Linked lists"],2,"المترجم يبني parse tree. (بيستخدم Stack كمان، لكن إجابة الامتحان Trees.)"],
-["Entries in a stack are “ordered”. What does this mean?",["A collection of stacks is sortable.","Stack entries may be compared with the ‘<’ operation.","There is a sequential entry that is one by one.","The entries are stored in a linked list."],2,"المقصود ترتيب الدخول واحد بعد الآخر، مش ترتيب القيم."],
-["What is the worst-case runtime of searching for a value in a binary search tree?",["O(1)","O(log n)","O(n)","O(n log n)"],2,"لو الشجرة مائلة تبقى كأنها قائمة."],
-["The minimum number of fields in each node of a doubly-linked list is …",["1","2","3","None of the above"],2,"بيانات ومؤشر للسابق ومؤشر للتالي."],
-["A full binary tree with a height of 10 will have a total of … nodes.",["1024","2047","2048","None of the above"],1,"2^11 - 1 = 2047."],
-["In the usual balanced-parentheses algorithm, what is the maximum number on the stack when analyzing (()(())(())) ?",["1","2","3","4 or more"],2,"أقصى عمق تداخل 3."],
-["Which of the following operations is not supported by a queue?",["Inserting element at rear","Removing element from front","Removing element from middle","None of the above"],2,"الطابور يضيف من الخلف ويحذف من الأمام فقط."],
-["Which is used to represent hierarchical relationships among its elements?",["Queue","Stack","Linked list","Tree"],3,"الشجرة فيها آباء وأبناء."],
-["Which of the following is an infix expression?",["A+B*C","+A*BC","ABC+*","None of the above"],0,"في infix المعامل بين العنصرين."],
-["If '1', '2', '3', '4' are added to a stack, what is the order of removal?",["1234","2134","4321","None of the above"],2,"LIFO: آخر داخل أول خارج."],
-["What is the value of the Polish expression: + - * 3 2 / 8 4 1 ?",["4","5","12","None of the above"],1,"3×2=6 و8÷4=2 ثم 6-2=4 ثم 4+1=5."],
-["The process of removing an element from a stack is called …",["Create","Push","Pop","Evaluation"],2,"Push للإضافة و Pop للحذف."],
-["If a stack is implemented using a linked list, which node is the top?",["First node","Second node","Last node","None of the above"],0,"الإضافة والحذف من الأول بيتموا في O(1)."],
-["Which statement about a Binary Tree is NOT correct?",["Every binary tree has at least one node","Every non-empty tree has exactly one root node","Every node has at most two children","Every non-root node has exactly one parent"],0,"الشجرة الثنائية ممكن تكون فارغة."]];
-Q.push([Q[20][0],["10, 20","20, 30","30, 10","None of the above"],3,"الناتج 10, 30 وهو مش موجود في الاختيارات."]);
-const n=a=>a.map(x=>x-1);
-const SETS={
-f22:["فاينل 2022",n([7,8,9,10,11,3,4,17,26,22,23,18,19,20,24,25,27,28,29,30,13,31,32,5,6,12,14,15,16,41])],
-f4:["فاينل 2019",[...Array(40).keys()]],
-all:["كل الملفات مرة واحدة (بدون تكرار)",[...Array(40).keys()]]};
+const Q=[["Identify the correct extension of the user-defined header file in C++.", [".cpp", ".hg", ".h", ".hf"], 2, "امتداد ملفات الـ header هو .h"], ["Identify the incorrect constructor type.", ["Friend constructor", "Default constructor", "Parameterized constructor", "Copy constructor"], 0, "مفيش حاجة اسمها friend constructor."], ["C++ uses which approach?", ["right-left", "Top-down", "left-right", "bottom-up"], 3, "حسب إجابة الملف: C++ بتتبع bottom-up."], ["Which of the following data type is supported in C++ but not in C?", ["int", "bool", "double", "float"], 1, "bool نوع أساسي في C++."], ["Identify the correct syntax for declaring arrays in C++.", ["array arr[10]", "array{10}", "int arr[10]", "int arr"], 2, "النوع ثم الاسم ثم الحجم."], ["Size of wchar_t is.", ["2", "4", "2 or 4", "Depends on number of bits in system"], 2, "في الملف محلول Depends on number of bits in system، وأنا شايف 2 or 4 (ويندوز 2 ولينكس 4)."], ["Which of the following is “address of operator”?", ["o", "&", "[]", "&&"], 1, "& بيرجع عنوان المتغير."], ["Identify the correct example for a pre-increment operator.", ["++n", "n++", "--n", "+n"], 0, "++n بيزود قبل الاستخدام."], ["Which of the following loops is best when we know the number of iterations?", ["While loop", "Do while", "For loop", "All of the above"], 2, "for مناسبة لما عدد التكرارات معروف."], ["Identify the scope resolution operator.", [":", "::", "?", "None"], 1, ":: هو معامل النطاق."], ["goto can be classified into?", ["label", "variable", "operator", "function"], 0, "goto بتنط على label."], ["Identify the correct definition of ‘*’ operator in pointer.", ["Address of operator", "Value of address operator", "Multiplication operator", "All of the above"], 1, "* بيجيب القيمة اللي في العنوان."], ["By which of the following can the if-else statement be replaced?", ["Bitwise operator", "Logical operator", "Conditional operator", "Arithmetic operator"], 2, "المعامل الشرطي ?: بديل if-else."], ["Choose the correct default return value of function.", ["int", "void", "char", "float"], 0, "في الملف محلول int. ملاحظة: C++ الحديثة مفيهاش نوع إرجاع افتراضي، ده من C القديمة."], ["Using which of the following data type can 19.54 be represented?", ["void", "double", "int", "None"], 1, "19.54 رقم عشري."], ["When can an inline function be expanded?", ["Runtime", "Compile time", "Never gets expanded", "All of the above"], 1, "الـ inline بيتفرد وقت الترجمة."], ["Identify the correct function from which the execution of C++ program starts.", ["new()", "start()", "pow()", "main()"], 3, "البرنامج بيبدأ من main."], ["Choose the correct option which is mandatory in a function.", ["return_type", "parameters", "function_name", "Both a and c"], 3, "في الملف محلول function_name، وأنا شايف Both a and c لأن نوع الإرجاع إجباري كمان."], ["The constants in C++ are also known as?", ["pre-processor", "literals", "const", "none"], 1, "الثوابت المكتوبة اسمها literals."], ["Using which of the following keywords can an exception be generated?", ["threw", "throws", "throw", "catch"], 2, "throw بترمي استثناء."], ["Identify the size of int datatype in C++.", ["1 byte", "2 bytes", "4 bytes", "Depends on compiler"], 3, "حجم int بيعتمد على المترجم."], ["Which of the following types is the language C++?", ["Procedural", "Statically typed language", "Dynamically typed language", "All of the above"], 1, "C++ لغة statically typed."], ["What is the ASCII value of ‘\\0’ character?", ["32", "24", "48", "0"], 3, "الـ null character قيمته 0."], ["Identify the format string among the following.", ["&", "\\n", "%d", "None"], 2, "%d من صيغ printf."], ["What is do-while loop also known as?", ["Exit control", "Entry control", "Pre tested", "All of the above"], 0, "do-while بتفحص الشرط في الآخر."], ["Identify the correct range of signed char.", ["-256 to 255", "-128 to 127", "0 to 255", "0 to 127"], 1, "signed char من -128 لـ 127."], ["Choose the size of the below struct.\nstruct{\nint a;\nchar b;\nfloat c;\n}", ["2", "4", "7", "10"], 2, "في الملف محلول 7. ملاحظة: مفيش اختيار دقيق، لأن sizeof غالباً 12 بسبب الـ padding."], ["Identify the logical AND operator.", ["||", "&&", "&", "!"], 1, "&& هو AND المنطقي."], ["Choose the correct subscript operator.", ["[]", "{}", "()"], 0, "[] للوصول لعنصر المصفوفة."], ["Choose the type of loop which is guaranteed to execute at-least once.", ["for loop", "do-while", "while", "None"], 1, "do-while بتتنفذ مرة على الأقل."], ["How much bytes of memory does void occupy?", ["1", "0", "2", "4"], 1, "void مالهاش حجم."], ["Why are comments used?", ["Make the program run faster", "To help others read & understand the program", "Increase the size of the executable program", "Make a program compile easier"], 1, "التعليقات للتوضيح والمترجم بيتجاهلها."], ["Total types of errors in C++.", ["1", "2", "3", "4"], 2, "syntax و logic و runtime."], ["Identify the storage classes that have global visibility.", ["extern", "auto", "register", "static"], 0, "extern مرئي في كل البرنامج."], ["Choose the option below which is not a member of class.", ["Friend function", "Static function", "Virtual function", "Const function"], 0, "الـ friend مش عضو في الـ class."], ["Total types of constructors in C++ are?", ["1", "2", "3", "4"], 2, "default و parameterized و copy."], ["What is the number of parameters that a default constructor requires?", ["0", "1", "2", "3"], 0, "الـ default constructor من غير معاملات."], ["What does a C++ class hold?", ["Function", "Data", "Arrays", "Both a and b"], 3, "الـ class فيه بيانات ودوال."], ["Data members and member functions of a class are private by default.", ["True", "False", "Depends on code", "None"], 0, "أعضاء الـ class خاصة افتراضياً."], ["Under which pillar of OOPS does base class and derived class relationship come?", ["Polymorphism", "Inheritance", "Encapsulation", "Abstraction"], 1, "الوراثة هي علاقة base و derived."], ["Which of the following functions can be inherited from base class?", ["Constructor", "Destructor", "Static", "None"], 2, "في الملف محلول None، وأنا شايف Static لأن الأعضاء الـ static بتتورث."], ["Find the output of the following program.\nFloat a = 5;\nswitch(a){\ncase 5: cout<<\"Interviewbit\";\ndefault: cout<<\"Scaler\";\n}", ["Interviewbit", "Scaler", "InterviewbitScaler", "Error"], 3, "switch ماتقبلش float."], ["Find the output of the following program.\nint a = 10, b, c;\nb = a++;\nc = a;\ncout << a << \" \" << b << \" \" << c;", ["10 11 11", "11 11 11", "11 10 11", "10 10 10"], 2, "b أخد 10 قبل الزيادة، وبعدين a و c يبقوا 11."], ["Find the output.\nint a, b = 10;\na = 95 / 10;\ncout << a;", ["9", "9.5", "10", "9.0"], 0, "قسمة صحيحة: 95/10 = 9."], ["How many times will the print statement be executed?\nint i = 0;\nlabel:\ncout<<\"Interviewbit\";\ni++;\nif(i < 3) goto label;", ["1 time", "2 times", "3 times", "Error"], 2, "الطباعة بتحصل عند i = 0, 1, 2."], ["Find the output.\ncout << -10 - 10 - 10;", ["0", "-30", "30", "20"], 1, "-10-10-10 = -30."], ["Find the output.\nint a = 10 / 0;", ["0", "Compilation error", "exception", "None"], 1, "القسمة على صفر ثابتة، وحسب إجابة الملف خطأ ترجمة (بعض المترجمات تحذير بس)."], ["Identify the correct escape sequence used for the new line.", ["\\t", "\\n", "\\a", "None"], 1, "\\n سطر جديد."], ["Find the output.\nchar ch[] = \"Interviewbit Scaler\";\ncout << strlen(ch);", ["18", "19", "20", "21"], 1, "12 حرف + مسافة + 6 = 19."], ["Find the output.\nint i = (1, 2, 3);\ncout << i;", ["1", "2", "3", "Error"], 2, "معامل الفاصلة بيرجع آخر قيمة."], ["Which of the following is the correct identifier?", ["2var_name", "2VAR_NAME", "$varname", "var_name12"], 3, "الاسم مايبدأش برقم وما فيهوش $."], ["Which of the following is not a type of inheritance?", ["Multiple", "Multilevel", "Distributed", "Hierarchical"], 2, "مفيش وراثة اسمها distributed."], ["What is an object in C++?", ["It is function of class", "It is instance of class", "It is datatype of class", "It is part of the syntax of class"], 1, "الكائن نسخة من الـ class."], ["int x , x = y; is a valid C++ statement.", ["false", "true"], 0, "x متعرف مرتين."], ["Which symbol is used to declare the preprocessor directives in C++?", ["*", "^", "#", "$"], 2, "# زي #include."], ["Which of the following correctly declares an array in C++?", ["array array[10];", "int array;", "int array[10];", "array{10};"], 2, "النوع ثم الاسم ثم الحجم."], ["Putting a semicolon at the end of the for loop is not a semantic error.", ["true", "false"], 1, "هو خطأ منطقي (semantic) لأن الجسم بيبقى فاضي."], ["Choose the type of loop which is guaranteed to execute at least once.", ["all of the above", "For loop", "While", "Do while"], 3, "الشرط في الآخر."], ["SET val TO 7\nIF val < 10 AND val > 5 THEN PRINT \"In range\" ELSE PRINT \"Out of range\"\nWhat is the output?", ["in range", "out of range", "none", "error"], 0, "7 بين 5 و10."], ["Which operator is used for logical AND in C++?", ["&", "||", "&&", "$"], 2, "&& هو AND."], ["Which of the following is used to terminate the function declaration in C++?", ["]", ";", ":", ")"], 1, "الإعلان بينتهي بـ ;"], ["Which of the following loops is best when we know the number of iterations?", ["For loop", "all of the above", "While loop", "Do while"], 0, "for للعدد المعروف."], ["cout << '\\n'; and cout << \"\\n\" are valid statements in C++.", ["false", "true"], 1, "الحرف والنص الاتنين صح."], ["When inputting data into a variable, the operator >> skips all leading whitespace characters.", ["false", "true"], 1, ">> بيتخطى المسافات."], ["What happens if the condition in an if statement is false?", ["None of the above", "The else part is executed", "The program skips to the next loop", "The program terminates"], 1, "جزء else هو اللي بيتنفذ."], ["If an expression contains more than one operator having the same priority, those operators are evaluated from right to left.", ["false", "true"], 0, "الحسابية من الشمال لليمين."], ["A statement in C++ may be syntactically correct but semantically incorrect.", ["true", "false"], 0, "ممكن تتترجم ومعناها غلط."], ["What is the output of the expression 5 + 3 * 2 in C++?", ["13", "12", "16", "11"], 3, "الضرب الأول: 5+6."], ["Relational operators have lower precedence than logical operators.", ["false", "true"], 0, "العلاقية أعلى من && و ||."], ["The second argument in the for clause usually contains an expression that updates the counter variable.", ["false", "true"], 0, "التاني هو الشرط، والتحديث في التالت."], ["const identifiers may be initialized before their usage.", ["false", "true"], 0, "const لازم تتعرف بقيمتها (must be)، فكلمة may be تخلي العبارة غلط. في «ملف مهم جدا» مكتوب كده."], ["Variables declared using the string data type usually are initialized to the empty string.", ["false", "true"], 1, "string بيبدأ فاضي."], ["SET X TO 10\nSET Y TO X % 4\nPRINT Y\nWhat does this print?", ["5", "3", "4", "2"], 3, "باقي 10 على 4 = 2."], ["Which of the following cannot be seen in arithmetic instructions?", ["{}", "None of the above", "()", "[]"], 0, "حسب الإجابة المتعلّمة: {}."], ["Hierarchy decides which operator", ["operates on largest numbers", "is most important", "is used first", "is fastest"], 2, "ترتيب الأولوية: مين يتنفذ الأول."], ["The statement char ch='Z' would store in ch ...", ["The character Z", "Z along with the single inverted commas", "ASCII value of Z", "None of the above"], 2, "في الملف متعلّم على The character Z وعلى ASCII value، وأنا شايف ASCII value of Z."], ["What would be printed out by the code segment:\ndouble x = 3/ 5; cout << x--+1;", ["0", "1", "0.6", "1.6"], 1, "3/5 قسمة صحيحة = 0، و x-- بيطبع قبل النقص."], ["What will be printed out by the following code segment?\nint i = 5, j; j = i+++i+++i++;\ncout << i << j;", ["Error message", "8 24", "5 15", "8 15"], 3, "حسب الإجابة المتعلّمة. فعلياً ده undefined behaviour."], ["To use cin and cout, the program dose not include the header file iostream.", ["false", "true"], 0, "لازم iostream."], ["Reserved words can be used as identifiers in a program.", ["false", "true"], 0, "الكلمات المحجوزة ممنوعة."], ["A loader transfers executable code into hard disk.", ["true", "false"], 1, "الـ loader بينقله للذاكرة."], ["Every C++ program has not a function called main.", ["true", "false"], 1, "كل برنامج فيه main."], ["Including a space within the relational operators ==, <=, >=, and != does not create a syntax error.", ["false", "true"], 0, "المسافة جوه المعامل خطأ."], ["Which of the following statements is correct about the formal parameters in C++?", ["Parameters with which functions are called", "Variables that are never used in the function", "Variables other than passed parameters in a function", "Parameters which are used in the definition of the function"], 3, "المعاملات الشكلية في تعريف الدالة."], ["The programming language that has the ability to create new data types is called___.", ["Encapsulated", "Overloaded", "Extensible", "Reprehensible"], 2, "Extensible = قابلة للتوسيع."], ["Which of the following is the address operator?", ["^", "&", "#", "@"], 1, "& بيرجع العنوان."], ["Which of the following is the correct identifier?", ["None of the above", "varname@", "VAR_123", "$var_name"], 2, "حروف وأرقام و _ بس."], ["Which one of the following represents the tab?", ["\\a", "\\n", "None of the above", "\\r"], 2, "الـ tab هو \\t."], ["For inserting a new line in C++ program, which one of the following statements can be used?", ["\\a", "\\r", "\\n", "None of the above"], 2, "\\n سطر جديد."], ["C++ is a ___ type of language.", ["None of the above", "Middle-level language", "Low-level language", "High-level Language"], 1, "حسب ورقة الإجابات."], ["In C++, can a function call itself?", ["Compilation error", "No", "Yes", "Runtime error"], 2, "ده اسمه recursion."], ["Which of the following operators has the highest precedence?", ["%", "All have the same precedence", "*", "/"], 1, "% و * و / نفس الأولوية."], ["Which of the following refers to characteristics of an array?", ["None of the above", "An array can hold different types of datatypes", "An array is a set of distinct data items", "An array is a set of similar data items"], 3, "عناصر من نفس النوع."], ["When inputting data into a variable, the operator >> skips all leading whitespace characters.", ["false", "true"], 1, ">> بيتخطى المسافات."], ["What is the output of the expression 5 + 3 * 2 in C++?", ["13", "12", "16", "11"], 3, "الضرب الأول."], ["The second argument in the for clause usually contains an expression that updates the counter variable specified in the initialization argument.", ["false", "true"], 0, "التاني هو الشرط."], ["SET x TO 10 SET y TO x % 4 PRINT y. What does this print?", ["4", "3", "5", "2"], 3, "باقي القسمة 2."], ["int x, y=x; is a valid C++ statement.", ["false", "true"], 1, "صحيحة للترجمة، بس قيمة x غير معروفة."], ["const identifiers may be initialized before their usage.", ["false", "true"], 0, "في الملف مكتوب Must be: الثابت لازم ياخد قيمة عند تعريفه."], ["Which operator is used for logical AND in C++?", ["$", "&&", "||", "&"], 1, "&& هو AND."], ["A statement in C++ may be syntactically correct but semantically incorrect.", ["false", "true"], 1, "تترجم ومعناها غلط."], ["Putting a semicolon at the end of the for loop (before the body of the for loop) is not a semantic error. In this case, the for loop is executed.", ["true", "false"], 1, "ده خطأ منطقي."], ["Relational operators have lower precedence than logical operators.", ["true", "false"], 1, "العلاقية أعلى."], ["What happens if the condition in an if statement is false?", ["The else part is executed", "The program terminates", "None of the above", "The program skips to the next loop"], 0, "else هو اللي بيتنفذ."], ["If an expression contains more than one operator having the same priority, those operators are evaluated from right to left.", ["false", "true"], 0, "الحسابية من الشمال لليمين."], ["SET val TO 7 IF val < 10 AND val > 5 THEN PRINT \"In range\" ELSE PRINT \"Out of range\" What is the output?", ["error", "in range", "none", "out of range"], 1, "7 بين 5 و10."], ["Variables declared using the string data type usually are initialized to the empty string.", ["false", "true"], 1, "string بيبدأ فاضي."], ["cout << '\\n'; and cout << \"\\n\" are valid statements in C++.", ["false", "true"], 1, "الاتنين صح."], ["Which header file must be included to use the function pow:", ["#include<cmath>", "#include<iostream>", "#include<csqrt>", "#include <cpow>"], 0, "pow في cmath."], ["Which of the following correctly declares an array in C++?", ["array{10};", "array array[10];", "int array[10];", "int array;"], 2, "النوع ثم الاسم ثم الحجم."], ["Can a for loop contain another for loop?", ["no", "yes", "runtime error", "none of the above"], 1, "اسمها nested loops."], ["Identify the correct example for a pre-increment operator.", ["++n", "+n", "--n", "n+"], 0, "++ قبل المتغير."], ["Which of the following loops is best when we know the number of iterations?", ["for loop", "While loop", "Do while", "All of the above"], 0, "for للعدد المعروف."], ["Using which of the following data type can 19.54 be represented?", ["void", "double", "int", "none of the above"], 1, "رقم عشري."], ["Can any function call itself?", ["no", "runtime error", "yes", "none of the above"], 2, "recursion."], ["Choose the correct option which is mandatory in a function.", ["return type", "parameters", "function name", "both (A) and (C)"], 3, "نوع الإرجاع والاسم."], ["What is do-while loop also known as?", ["exit control", "entry control", "pre-tested", "all of the above"], 0, "الشرط في الآخر."], ["Choose the type of loop which is guaranteed to execute at-least once?", ["for loop", "do while", "while", "none of the above"], 1, "بتتنفذ مرة على الأقل."], ["What is the output of the following program?\nint a = 10, b, c; b = a++; c = a;\ncout << a << \" \" << b << \" \" << c << endl;", ["10 11 11", "11 11 11", "11 10 11", "10 11 10"], 2, "b=10 و a=c=11."], ["Which of the following is the correct identifier?", ["3VAR_NAME", "$var_name", "3var_name", "Var_name_5"], 3, "مايبدأش برقم."], ["Which of the following is the correct syntax to read the single character to console in the C++?", ["read ch()", "getlin ch()", "get ch()", "scanf(ch)"], 2, "في الملف محلول get ch()، وهو الأقرب، لكن الصيغة الصحيحة فعلياً cin.get(ch)."], ["What is the output of the given program?\nint array[] = {10, 20, 30}; cout << -2[array];", ["-20", "-30", "-15", "compilation error"], 1, "2[array] = array[2] = 30 وعليها سالب."], ["What is output of below program?\nconst int a=10; a++; std::cout<<a;", ["compilation error", "10", "linking error", "11"], 0, "الثابت مايتغيرش."], ["Compilers are programs that translate a program written in a high-level language into machine code, called object code.", ["True", "False"], 0, "ده تعريف المترجم."], ["The expression in an if or if...else structure is usually a logical expression.", ["True", "False"], 0, "الشرط منطقي."], ["When inputting data into a variable, the operator >> skips all leading whitespace characters.", ["True", "False"], 0, ">> بيتخطى المسافات."], ["It is possible that the body of a while loop may not execute at all.", ["True", "False"], 0, "لو الشرط غلط من الأول."], ["Putting a semicolon at the end of the for loop (before the body of the for loop) is not a semantic error. In this case, the for loop is executed.", ["True", "False"], 1, "ده خطأ منطقي."], ["Variables declared using the string data type usually are initialized to the empty string.", ["True", "False"], 0, "string بيبدأ فاضي."], ["If an expression contains more than one operator having the same priority, those operators are evaluated from right to left.", ["True", "False"], 1, "الحسابية من الشمال."], ["In C++, you can have an else clause without matching the if clause.", ["True", "False"], 1, "else لازم ليها if."], ["A local variable can be used only within the statement block in which it is declared.", ["True", "False"], 0, "ده نطاق المتغير المحلي."], ["Some algorithms require selection structures that are capable of choosing from several alternatives.", ["True", "False"], 0, "زي switch."], ["An accumulator is always incremented by a constant value, whereas a counter is incremented by a value that varies.", ["True", "False"], 1, "العكس هو الصح."], ["The second argument in the for clause usually contains an expression that updates the counter variable specified in the initialization argument.", ["True", "False"], 1, "التاني هو الشرط."], ["A repetition structure can be either a pretest loop or a posttest loop.", ["True", "False"], 0, "while قبلي و do-while بعدي."], ["When writing a do-while loop in C++, if more than one statement needs to be processed, the statements must be entered as a statement block.", ["True", "False"], 0, "لازم { }."], ["Few C++ programmers enter the function definitions below the main() function in a program.", ["True", "False"], 1, "معظمهم بيعمل كده مش قليل."], ["What will be printed out by the following code segment?\nint i = 5, j; j = i+++i+++i++;\ncout << i << j;", ["8 15", "5 15", "Error message", "8 24"], 0, "في الملف محلول 8 15، وهي الإجابة المعتادة، لكن فعلياً السلوك غير محدد (undefined behaviour)."], ["Which of the following cannot be seen in arithmetic instructions?", ["[]", "{}", "None of the above", "()"], 1, "الأقواس {} مابتستخدمش في العمليات الحسابية."], ["The statement char ch='Z' would store in ch ...", ["None of the above", "The character Z", "Z along with the single inverted commas", "ASCII value of Z"], 3, "في الملف محلول The character Z، وأنا شايف ASCII value of Z لأن char بيتخزن كرقم. راجعه."], ["What would be printed out by the code segment:\ndouble x = 3/ 5; cout << x--+1;", ["0", "0.6", "1.6", "1"], 3, "0 + 1 = 1."], ["Header files in C/C++ contain", ["Header information of C/C++ programs", "Library functions", "Operators for files", "Compiler commands"], 1, "في الملف محلول Library functions (بدقة: تعريفات الدوال)."], ["Hierarchy decides which operator", ["is fastest", "is most important", "operates on largest numbers", "is used first"], 3, "الأولوية."], ["Which of following functions adds a string to the end of another string?", ["strcpy", "strcat", "stradd", "strcmp"], 1, "strcat بتلزق."], ["In C++, an identifier can contain ...", ["Hyphen", "underscore", "period", "None of the above"], 1, "_ مسموح."], ["What value would the following function return for the input x=95?\nint fun (int x) { if (x > 100) return x – 10; else return fun(fun (x+11)); }", ["90", "89", "91", "None of the above"], 2, "دالة McCarthy 91."], ["In C++, arithmetic instructions cannot contain", ["Variable names on right side of =", "Constants on left side of =", "Constants"], 1, "الطرف الشمال لازم متغير. (الصورة مقصوصة بعد الاختيار التالت.)"], ["Compilers are programs that translate a program written in a high-level language into machine code, called object code.", ["true", "false"], 0, "حسب حل الملف، وهو صحيح."], ["Reserved words can be used as identifiers in a program.", ["true", "false"], 1, "حسب حل الملف، وهو صحيح."], ["It is possible that the body of a while loop may not execute at all.", ["true", "false"], 0, "حسب حل الملف، وهو صحيح."], ["Including a space within the relational operators ==, <=, >=, and != does not create a syntax error.", ["true", "false"], 1, "حسب حل الملف، وهو صحيح."], ["The expression in an if or if...else structure is usually a logical expression.", ["true", "false"], 0, "حسب حل الملف، وهو صحيح."]];
+const SETS={bank:["بنك الأسئلة",[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]],f26:["فاينل 2026",[53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72]],g22:["ميدترم 2022",[73, 74, 75, 76, 77, 78, 79, 80, 81, 82]],z21:["كويز 2021",[83, 84, 85, 86, 87, 88, 89, 90, 91, 92]],imp:["ملف مهم جدا",[93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 148, 149, 150, 151, 152]],all:["كل الملفات مرة واحدة",[...Q.keys()]]};
 
-const A=(q,o,c,e)=>Q.push([q,o.split("|"),c,e])-1;
-const bal=A("Which data structure is required to check for balanced parentheses?","Queue|Stack|Tree|Array",1,"كل قوس مقفول يطابق آخر قوس مفتوح (LIFO)."),
-two=A("How many stacks are required to implement a queue?","1|2|3|4",1,"Stack للإدخال والتاني للإخراج فيتعكس الترتيب."),
-nt=A("Which point is NOT true about linked lists?","Random access is not allowed|Access of elements takes less time|Dynamic allocation|Easy to insert and delete",1,"الوصول لعنصر O(n) لأنه بالترتيب."),
-ifr=A("To add an element to a stack implemented using a linked list we use …","InsertFront|InsertLast|InsertAtPos",0,"قمة الـ Stack هي أول عقدة."),
-rem=A("Which is NOT a queue ADT operation?","clear()|isEmpty()|getFront()|remove()",3,"الحذف في الطابور اسمه dequeue."),
-pop=A("… function is used to remove an element from a stack","push|pop|enqueue|dequeue",1,"pop تحذف عنصر القمة."),
-pd=A("In a priority queue, dequeue removes an item at … of the queue","Front|Rear|Both front and rear|Based on priority",3,"يخرج صاحب الأولوية الأعلى. (ورقة فاينل 2025 متعلّم فيها Front.)"),
-pe=A("In a priority queue, enqueue adds an item at … of the queue","Front|Rear|Both front and rear|Based on priority",3,"حسب إجابة الامتحان: مكانه بيتحدد بأولويته."),
-f2=A("The minimum number of fields in each node of a singly (or tailed) linked list is …","1|2|3|infinite",1,"data و next. الـ tail مؤشر للقائمة نفسها مش للعقدة."),
-tr=A("Which is NOT an example of a linear data structure?","Stack|Queue|Array|Tree",3,"الشجرة هرمية."),
-un=A("Deleting from an empty linked list is called …","Underflow|Garbage collection|Overflow",0,"الحذف من فارغ Underflow."),
-cq=A("The correct way to increment rear in a circular queue is …","rear=rear+1|rear=(rear+1)%max|rear=(rear%max)+1",1,"باقي القسمة يرجّع rear للبداية."),
-tail=A("In a linked list queue, a new element is inserted at the …","head|tail|middle",1,"الإضافة من الذيل والحذف من الرأس."),
-ch=A("Maximum number of children of a node in a binary tree?","1|2|3|4",1,"Binary يعني اتنين على الأكثر."),
-rv=A("The most appropriate data structure for reversing a word is …","Stack|Queue|Graph|Tree",0,"الحروف تخرج بعكس ترتيب دخولها."),
-cl=A("Patients served first come, first served need a …","Stack|Queue|Tree|Graph",1,"الطابور FIFO."),
-enq=A("The function used to add an element to a queue is …","push|pop|enqueue|dequeue",2,"enqueue تضيف من الخلف."),
-em=A("The simple queue will be empty if …","front>rear|front<rear|front=rear|front=0",0,"لما front يعدّي rear مفيش عناصر."),
-inc=A("In the dequeue function of a queue we increment …","both front and rear|front|rear",1,"الحذف من الأمام."),
-s100=A("Array stack of size 100: how many elements can be added before overflow (no deletions)?","can't be determined|99|101|100",3,"السعة كلها 100."),
-df=A("To delete an element from a linked list queue or stack we use …","deleteAtPos|deleteLast|deleteFront",2,"الحذف من أول عقدة O(1)."),
-p39=A("Value of the postfix expression: 13 3 2 4 + - *","-39|39|26|-26",0,"2+4=6، 3-6=-3، 13×-3=-39."),
-arr=A("How can we initialize an array in C++?","int arr(2)=(1,2,3)|int arr[2]=(1,2,3)|int arr(2)={1,2,3}|int arr[2]={1,2,3}",3,"الأقرب للصح، لكن انتبه: الكود ده خطأ فعلياً لأن 3 عناصر أكتر من الحجم 2. الصح int arr[3]."),
-lifo=A("… is a LIFO data structure","Array|Linked list|Queue|Stack",3,"آخر داخل أول خارج."),
-f3=A("Minimum number of fields in each node of a tailed doubly linked list?","1|2|3|infinite",2,"data و prev و next.");
-const DQ="Deque: addFront(SH), addBack(HI), addFront(RE), addBack(KH), removeFront(), removeBack()\n",DE="بعد الإضافة RE,SH,HI,KH وبعد الحذف SH,HI.";
-const lf=A("In … linked list we link the last node back to the first","Single|Doubly|Tailed|Circular",3,"الدائرية آخرها يشاور على أولها."),
-enc=A("An … is a packaging, placing items into a unit","Abstraction|Encapsulation|Module|Interface",1,"التغليف بيجمع البيانات والعمليات في وحدة."),
-ll=A("In … data structure, elements are connected through a series of nodes","Graph|tree|linked list|array",2,"كل عقدة تشاور على اللي بعدها."),
-gr=A("In … each node is called a vertex, connected through edges","Stack|Queue|Tree|Graph",3,"Graph = vertices و edges."),
-lastEl=A("… function is used to get the last added element in a stack","push|top|display|pop",1,"top ترجّعه من غير حذف.");
-const S2=[ifr,f3,A("… removes the element at a specified location from a non-empty list","get|removeAt|replace|remove",1,"removeAt بتاخد الموضع."),tail,lf,
-A(DQ+"Display front to rear?","RE, KH, SH|SH, KH, RE|SH, HI|RE, SH",2,DE),pop,tr,pd,
-A("Displaying a tree gives 11 15 20 25 27 30 35 and the root is 25. The traversal is …","postorder|inorder|preorder",1,"الناتج مرتب والجذر في النص."),
-A("… is a tree node with no children","Leaf|Ancestor|Sibling|Descendant",0,"الورقة ملهاش أبناء."),ch,cq,
-A(DQ+"Value at front?","RE|SH|KH|HI",1,DE),A(DQ+"Number of elements?","3|4|2|can't be determined",2,DE),enc,ll,
-A("If front = rear, the number of elements in the queue is …","two|three|one|can't be determined",2,"في طابور المصفوفة العدد rear-front+1 = 1."),gr,
-A("… is suitable for large list sizes","Linear search|Binary search|Both",1,"O(log n) بس القائمة لازم تكون مرتبة."),
-A("Which is NOT a Stack ADT operation?","push|isFull|isEmpty|pop",1,"isFull خاصة بالمصفوفة. السؤال ده راجعه مع المحاضرة."),
-A("The simple queue will be empty if …","front = -1|front = rear|front < rear|front > rear - 1",0,"أصح اختيار متاح هو -1 (القيمة الابتدائية). الاختيارات ملتبسة فراجعه."),
-10,lastEl,A("A linked list overflows when …","adding to a full linked list|deleting from an empty one|never overflows",2,"ملهاش حجم ثابت (نظرياً لحد ما الذاكرة تخلص)."),
-A("The second element of an array list contains the key. How many comparisons were performed to find it?","two|can't be determined|three|one",0,"بحث خطي: العنصر الأول ثم التاني."),df,
-A("Linear search on an array of size 10 needs on average … comparisons","10|9|4|5",3,"حوالي n/2 (بالدقة 5.5).")];
-const S1=[bal,10,em,inc,ifr,pd,tr,6,s100,tail,rem,df,p39,nt,pop,arr,lifo,f2];
-const S5=[bal,two,nt,6,ifr,5,rem,pop,pd,pe,f2,tr,un,1,cq,tail,ch,rv,cl,enq];
-const mid=[A("Value of: + * 2 + / 14 2 5 1","27|25|17|29",1,"14÷2=7، 7+5=12، 2×12=24، 24+1=25."),cq,pd,
-A("Value of: 2 10 + 9 5 - /","-3|3|-4|4",1,"12÷4=3."),lifo,lastEl,
-A("Circular queue of size 4: enqueue A, RE, B; dequeue three times; enqueue Sh, KH. What is the first element?","B|RE|KH|Sh",3,"القديم كله اتحذف وأول جديد Sh."),
-A("Value of: 2 10 + 9 6 - /","4|-3|3|-4",0,"12÷3=4."),enc,
-A("Value of: 7 4 -3 * 1 5 + / *","14|-28|28|-14",3,"-3 هنا عدد سالب: 4×-3=-12، ÷6=-2، ×7=-14."),
-A("Array stack of size 10: how many elements can be added before overflow?","9|can't be determined|11|10",3,"السعة 10."),10,
-A("Array queue: enqueue A, B; dequeue; enqueue F, H; dequeue 4 times; enqueue S, H, K. Number of elements?","3|4|7|5",0,"أول 3 حذف يفضّوا الطابور والرابع مفيش حاجة يحذفها، ثم 3 إضافات."),
-A("Pop removes the … element of the stack","middle|top|random|index",1,"من القمة."),pe,cl,ll,
-A("In … data structures, elements are arranged in sequence one after the other","Both|Non-linear|Linear",2,"ده تعريف الخطية."),gr,
-A("Which is a primitive data type?","Tree|int|Queue|Stack",1,"int نوع أساسي في اللغة.")];
-mid[15]=A("Access to shared resources (e.g. a printer) is an application of …","Stack|Graph|Tree|Queue",3,"الطلبات بالدور.");
-const S3=[A("Array stack: int top = ___ ; what is the initial value?","-1|0|10|9",0,"-1 يعني فاضي."),9,
-A("A queue where all elements have equal priority is a … structure","LILO|LIFO|FILO|None",0,"LILO هي نفسها FIFO."),
-A("Value of the postfix: 2 3 + 4 5 6 - - *","19|21|25|None",2,"5، ثم 5-6=-1، 4-(-1)=5، 5×5=25."),2,
-A("Binary search on 888 ordered elements examines at most …","9|10|11|None",1,"2^9=512 و 2^10=1024، يبقى 10."),
-A("A full binary tree of height 10 has … nodes","1023|1024|2048|None of the above",3,"العدد 2047."),17,12,
-A("h(key)=key mod 7 with linear probing; insert 44,45,79,55,91,86,63. Location of 86?","1|3|5|None",2,"86 mod 7=2، والخانات 2,3,4 مشغولة، فيروح 5."),
-A("Maximum stack size while checking ((()()(()()))) ?","2|3|4|5 or more",2,"أقصى عمق 4."),30,
-A("Binary search trees are always ordered.","True|False",0,"الأصغر شمال والأكبر يمين."),
-A("Time complexity of addBack in a queue is …","O(1)|O(log n)|O(n)|O(n²)",0,"مع مؤشر rear الإضافة ثابتة."),
-A("for(i=1;i<10;i++){addFront(i); addBack(2*i);}\nfor(i=0;i<5;i++){removeFront(); removeBack();}\ncout<<back()*front();","18|32|50|None",1,"يبقى front=4 و back=8."),25,
-A("Which is NOT true about the priority queue?","Different priorities are easily handled|Easy to implement|Deletion is easier|None",2,"حسب إجابة الامتحان: الحذف محتاج إيجاد الأعلى أولوية."),
-A("Insert 30,40,24,58,48,26,11,13 into an empty BST. Postorder?","13,11,26,24,48,40,58,30|13,11,26,24,58,40,48,30|13,11,26,24,48,58,40,30|None",2,"شمال ثم يمين ثم الجذر."),
-A("Which is NOT an application of a stack?","Parenthesis balancing|A single-lane one-way road|Local variables at run time|Compiler syntax analyzer",1,"الطريق ده طابور FIFO."),
-A("Which expressions sometimes need parentheses to force evaluation order?","Prefix|Infix|Postfix|All",1,"prefix و postfix ترتيبهم واضح."),
-A("In an Euler tour, each node is traversed …","once|two times|three times|None",2,"من الشمال ومن تحت ومن اليمين."),two,
-A("A full binary tree with k internal nodes has N = … nodes","2k-1|2k+1|2k|None",1,"الأوراق k+1."),4,5,
-A("A search that pursues a single path to a dead end, then explores alternatives","Depth-first|Breadth-first|Binary|Linear",0,"ده DFS."),14,
-A("Linear queue in an array of size Z: the overflow condition is …","rear = Z-1|rear = Z|rear = front|rear = front+1",0,"آخر فهرس Z-1. (الورقة متعلّم فيها rear = Z.)"),
-A("Which property is obeyed by all three tree traversals?","Right subtrees before left|Left subtrees before right|Root before left|Root before right",1,"الشمال دايماً قبل اليمين."),
-A("Stack of size 5: push4,push3,pop,push7,push6,pop,push5,push8,pop,push9,push10,pop,push11,top,push13, then several pops. What happens?","Runs smoothly|Underflow|Overflow|None",2,"push13 بتيجي والـ Stack فيه 5 عناصر.")];
-SETS.f25=["فاينل 2025",S5];SETS.mid=["الميدترم",mid];SETS.s1=["ميدتيرم 2025",S1];SETS.s2=["فاينل 2026",S2];SETS.s3=["فاينل 2023",S3];
-delete SETS.all;SETS.all=["كل الملفات مرة واحدة",[...Q.keys()].filter(i=>i!==40)];
-const KEY="ds-quiz";
+const KEY="sp-quiz";
 let S={run:null,wrong:[]};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
-for(const [a,b] of [["ملف 1","ميدتيرم 2025"],["ملف 2","فاينل 2026"],["ملف 3","فاينل 2023"],["ملف 4","فاينل 2019"]]){
- if(S.best&&a in S.best){S.best[b]=S.best[a];delete S.best[a]}
- if(S.run&&S.run.name===a)S.run.name=b}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const app=document.getElementById("app");
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
@@ -261,39 +162,48 @@ let view="home";
 function el(tag,text,cls,click){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(click)e.onclick=click;app.append(e);return e}
 function start(name,ids){const mix=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 S.run={name,ids:S.shuffle?mix([...ids]):[...ids],i:0,ans:[],t:0};
-if(S.shuffle)S.run.ord=S.run.ids.map(id=>{const all=[...Q[id][1].keys()],end=k=>/none|all|both/i.test(Q[id][1][k]);return [...mix(all.filter(k=>!end(k))),...all.filter(end)]});view="quiz";save();draw()}
-function home(){if(history.state&&history.state.p)history.back();else{view="home";draw()}}
-// زرار الرجوع في الموبايل يرجّع للقائمة الرئيسية
-addEventListener("popstate",e=>{view=(e.state&&e.state.p)||"home";if(view==="quiz"&&!S.run)view="home";draw()});
+if(S.shuffle)S.run.ord=S.run.ids.map(id=>{const all=[...Q[id][1].keys()];if(Q[id][1].some(o=>/\([A-D]\)/.test(o)))return all;const end=k=>/none|all|both/i.test(Q[id][1][k]);return [...mix(all.filter(k=>!end(k))),...all.filter(end)]});view="quiz";save();draw()}
+function home(){if(history.state)history.back();else{view="home";draw()}}
 
-let lastScreen="",prevQuiz="";
-// الصفحة تفضل مكانها طول ما إنت في نفس السؤال
-function draw(){const y=scrollY,now=view+(view==="quiz"&&S.run?":"+S.run.name+":"+S.run.i:""),same=now===lastScreen;lastScreen=now;
-render();
-const quiz=view==="quiz"&&S.run,t=quiz&&app.querySelector(".top");
-if(same)scrollTo({top:y,behavior:"instant"});
-// سؤال جديد: ما نطلعش أكتر من اللازم عشان السؤال يبان
-else if(t&&t.nextElementSibling&&now.split(":")[1]===prevQuiz)scrollTo({top:Math.min(y,t.nextElementSibling.getBoundingClientRect().top+scrollY-8),behavior:"instant"});
-prevQuiz=quiz?S.run.name:""}
+let shown="",homeY=0;
+addEventListener("popstate",()=>{view="home";draw()});
+function draw(){
+ const r=S.run,id=view==="quiz"?"q"+(r.i<r.ids.length?r.i:"end"):view,y=scrollY;
+ if(view!=="home"&&!history.state)history.pushState({inside:true},"");
+ if(shown==="home")homeY=y;
+ app.style.minHeight=id===shown?app.offsetHeight+"px":"";
+ render();
+ scrollTo(0,id===shown?y:view==="home"?homeY:0);
+ app.style.minHeight="";
+ shown=id;
+}
+const hl=t=>t.split("\n").map(l=>{
+ const e=l.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/&(amp|lt|gt);/g,"&$1;");
+ if(!/cout|cin|[{}]|;\s*$|^\s*(int|for|while|do|if|#|case|default)\b/.test(l))return e;
+ return e.replace(/("[^"]*")|\b(int|char|float|double|const|for|while|do|if|else|break|switch|case|default|return|goto|struct|cout|cin)\b|\b(\d+)\b/g,(m,str,kw)=>`<span class="${str?"cs":kw?"ck":"cn"}">${m}</span>`);
+}).join("\n");
 function render(){
-app.textContent="";scrollTo(0,0);
-if(view!=="home"&&!(history.state&&history.state.p===view))history.pushState({p:view},"");
+app.textContent="";
 const r=S.run;
 if(view==="lab")return lab();
+if(view==="essay")return essays();
 if(view==="home"){
- el("div","","hero").innerHTML=`<div><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#4f46e5"/><rect x="12" y="43" width="40" height="9" rx="4.5" fill="#fff" opacity=".55"/><rect x="12" y="31" width="40" height="9" rx="4.5" fill="#fff" opacity=".8"/><rect x="18" y="13" width="28" height="13" rx="5" fill="#22d3ee" transform="rotate(-8 32 19)"/></svg><h1 dir="ltr">StackUp</h1></div><p>بنك أسئلة هياكل البيانات</p><p>${["s1","s2","s3","f4","f22","f25","mid"].reduce((n,k)=>n+SETS[k][1].length,0)} سؤال بالإجابة والتفسير</p></div><div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
+ el("div","","hero").innerHTML=`<div><h1>بنك أسئلة البرمجة الهيكلية</h1><p>${SETS.all[1].length} سؤال بالإجابة والتفسير</p></div><div class="term" aria-hidden="true"><b></b><b></b><b></b><code>cout &lt;&lt; "Good luck!";</code></div>`;
  if(r&&r.i<r.ids.length)el("button",`كمّل: ${r.name} (سؤال ${r.i+1} من ${r.ids.length})`,"wide main",()=>{view="quiz";draw()});
  const g=el("div","","grid");
- for(const [name,ids] of ["s1","s2","s3","f4","f22","f25","mid","all"].map(k=>SETS[k])){
+ for(const [name,ids] of ["bank","f26","g22","z21","imp","all"].map(k=>SETS[k])){
   const b=el("button",`${name}: ${ids.length} سؤال`,"wide",()=>start(name,ids)),n=ids.filter(i=>(S.solved||[]).includes(i)).length,best=(S.best||{})[name];
-  b.innerHTML=`${name}: ${ids.length} سؤال<small>حليت ${n} من ${ids.length}${best===undefined?"":`، أعلى نتيجة ${best}%`}</small><span class="bar"><span style="width:${Math.round(n*100/ids.length)}%"></span></span>`;
+  const [ic,col]={"بنك الأسئلة":["📚","#6366f1"],"فاينل 2026":["🎓","#e11d48"],"ميدترم 2022":["📝","#d97706"],"كويز 2021":["⚡","#059669"],"ملف مهم جدا":["⭐","#0891b2"]}[name]||["🗂️","#8b5cf6"];
+  const pct=Math.round(n*100/ids.length);
+  b.style.cssText=`--c:${col}`;
+  b.innerHTML=`<span class="ic" aria-hidden="true">${ic}</span><span class="nm">${name}<small>${ids.length} سؤال · حليت ${n}${best===undefined?"":` · أعلى نتيجة ${best}%`}</small></span><span class="dial" style="--p:${pct}">${pct}%</span>`;
   g.append(b);
  }
  const sh=el("button","","wide switch",()=>{S.shuffle=!S.shuffle;save();draw();
   const k=document.querySelector(".sw");if(k)k.className+=" flip"});
  sh.innerHTML=`<span>🔀 خلط الأسئلة والاختيارات</span><span class="sw${S.shuffle?" on":""}" aria-hidden="true"></span>`;
  sh.role="switch";sh.ariaChecked=String(!!S.shuffle);
- el("button","🧪 جرّب الـ Stack والـ Queue والـ Tree بإيدك","wide",()=>{view="lab";draw()});
+ el("button","✍️ أسئلة المقال وناتج الكود ("+ESSAY.length+")","wide",()=>{view="essay";draw()});
  const w=el("button",`الأسئلة الخاطئة (${S.wrong.length})`,"wide",()=>start("الأسئلة الخاطئة",S.wrong));
  w.disabled=!S.wrong.length;
  return;
@@ -315,7 +225,7 @@ const top=el("div","","top");
 top.innerHTML=`<button>الرئيسية</button><span>سؤال ${r.i+1} من ${r.ids.length}</span><span id="clock">${fmt(r.t)}</span>`;
 top.firstChild.onclick=home;
 const p=el("progress","");p.max=r.ids.length;p.value=r.ids.filter((_,k)=>r.ans[k]!==undefined).length;
-el("p",q,"q");
+el("p","","q").innerHTML=hl(q);
 (r.ord?r.ord[r.i]:[...opts.keys()]).forEach(k=>{const o=opts[k];
  const b=el("button",o,"wide o"+(done&&k===c?" ok":done&&k===a?" no":""),()=>{
   r.ans[r.i]=k;
@@ -335,11 +245,32 @@ const go=k=>{r.i=k;save();draw()};
 const prev=el("button","السابق","",()=>go(r.i-1));prev.disabled=!r.i;nav.append(prev);
 const left=r.ids.findIndex((_,k)=>r.ans[k]===undefined);
 nav.append(el("button",r.i+1<r.ids.length?"التالي":left<0?"اعرض النتيجة":"أول سؤال ما اتحلش","main",()=>go(r.i+1<r.ids.length?r.i+1:left<0?r.ids.length:left)));
-const map=el("div","","map");
+el("button",S.hideMap?"▾ اعرض أرقام الأسئلة":"▴ اخفي أرقام الأسئلة","mt",()=>{S.hideMap=!S.hideMap;save();draw()});
+const map=el("div","",S.hideMap?"map off":"map");
 r.ids.forEach((q,k)=>{
  const a=r.ans[k];
  map.append(el("button",String(k+1),(a===undefined?"":a===Q[q][2]?"ok":"no")+(k===r.i?" now":""),()=>go(k)));
 });
+}
+const ESSAY=[
+["فاينل 2026","What is the output?\nint i = 0;\nfor (; i < 5; i++)\n{\n  if (i == 3)\n    break;\n}\ncout << i;","3","الـ break بيخرج من اللوب لما i تبقى 3."],
+["فاينل 2026","What is the output?\nint i = 0;\nwhile (i < 3)\n{\n  cout << i;\n  i++;\n}","012","بيطبع 0 و1 و2 لازقين، لأن مفيش مسافات. (في الملف محلول 0 1 2)"],
+["فاينل 2026","What is the output?\nint x = 10;\ndo\n{\n  cout << x;\n  x--;\n}\nwhile (x > 10);","10","do-while بتتنفذ مرة قبل فحص الشرط."],
+["فاينل 2026","Identify the error:\nint i = 1;\nfor (; i <= 5; i++)\n{\n  cout << i;\n}","No Error","أول جزء في for ممكن يبقى فاضي."],
+["ملف مهم جدا","What is the output?\nint i = 2;\nint temp = 1;\nwhile (i < 4)\n{\n  temp = temp * (i - 1);\n  i = i + 1;\n}\ncout << \"i = \" << i << \" and temp = \" << temp << endl;","i = 4 and temp = 2","اللفة الأولى temp=1 و i=3، والتانية temp=2 و i=4."],
+["ملف مهم جدا","How many times will the loop execute? What is the output?\nx = 5; y = 50;\ndo\n  x = x + 10;\nwhile (x < y);\ncout << x << \" \" << y << endl;","5 times, output: 55 50","في الملف محلول 5 مرات ويطبع 15 50 لحد 45 50. عدد المرات صح، لكن cout بره اللوب (مفيش أقواس)، فبيطبع مرة واحدة: 55 50."]];
+function essays(){
+ el("button","الرئيسية","",home);
+ el("h1","أسئلة المقال وناتج الكود");
+ S.essays=S.essays||[];
+ ESSAY.forEach(([from,q,a,why],k)=>{
+  el("h2",`سؤال ${k+1} (${from})`);
+  el("p",q,"q");
+  const t=el("textarea","");t.value=S.essays[k]||"";t.placeholder="اكتب إجابتك هنا";t.rows=3;
+  t.oninput=()=>{S.essays[k]=t.value;save()};
+  const btn=el("button","وريني الحل","wide main",()=>{const open=sol.hidden;sol.hidden=!open;btn.textContent=open?"خبّي الحل":"وريني الحل"});
+  const sol=el("p",`الحل: ${a}\n${why}`,"ex sol");sol.hidden=true;
+ });
 }
 function lab(){
  el("button","الرئيسية","",home);
@@ -349,16 +280,12 @@ function lab(){
   const items=[];
   el("h2",title);
   const box=el("div","",isStack?"lab pile":"lab line"),row=el("div","","nav"),msg=el("p",isStack?"القمة هي آخر عنصر فوق.":"الأمام على الشمال والخلف على اليمين.","ex");
-  const calm=()=>{msg.className="ex";box.classList.remove("full")};
-  const alarm=(word,why)=>{calm();void msg.offsetWidth;msg.className="ex alarm";msg.innerHTML=`<strong>⚠️ ${word}!</strong>${why}`;box.classList.add("full")};
   row.append(el("button",add,"main",()=>{
-   if(items.length>=6){alarm("Overflow","مفيش مكان، السعة 6 بس.");return}
-    calm();
+   if(items.length>=6){msg.textContent="Overflow: مفيش مكان (السعة 6).";return}
    const d=document.createElement("b");d.textContent=next++;items.push(d);box.append(d);
    msg.textContent=`${add}(${d.textContent}) وعدد العناصر ${items.length}`;
   }),el("button",del,"",()=>{
-   if(!items.length){alarm("Underflow","مفيش عناصر تتحذف.");return}
-    calm();
+   if(!items.length){msg.textContent="Underflow: مفيش عناصر تتحذف.";return}
    const d=isStack?items.pop():items.shift();d.className="out";setTimeout(()=>d.remove(),350);
    msg.textContent=`${del}() طلّعت ${d.textContent}`;
   }));
@@ -419,7 +346,6 @@ let t0=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
 try{t0=localStorage.getItem("ds-theme")||t0}catch(e){}
 theme(t0);
 tb.onclick=()=>{const t=root.dataset.theme==="dark"?"light":"dark";theme(t);try{localStorage.setItem("ds-theme",t)}catch(e){}};
-if(history.state&&history.state.p&&(history.state.p!=="quiz"||S.run))view=history.state.p;
 draw();
 </script>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -460,6 +386,17 @@ document.addEventListener("click",e=>{
   b.animate([{},{transform:`translate(${(Math.random()-.5)*260}px,${(Math.random()-.7)*240}px) rotate(540deg)`,opacity:0}],{duration:900,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>b.remove();
  }
 });
+})();
+</script>
+<script>
+(()=>{
+let z=1;try{z=Number(localStorage.getItem("ui-zoom"))||1}catch(e){}
+const bar=document.createElement("div");bar.className="tools";
+const set=v=>{z=Math.min(1.4,Math.max(.85,Math.round(v*100)/100));document.documentElement.style.setProperty("--z",z);try{localStorage.setItem("ui-zoom",z)}catch(e){}};
+for(const [label,name,d] of [["A−","تصغير الخط",-.1],["A+","تكبير الخط",.1]]){
+ const b=document.createElement("button");b.textContent=label;b.setAttribute("aria-label",name);b.onclick=()=>set(z+d);bar.append(b);
+}
+bar.dir="ltr";document.getElementById("theme").after(bar);set(z);
 })();
 </script>
 </body>
