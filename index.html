@@ -145,6 +145,16 @@ main{zoom:var(--z,1)}
 <style>
 .q,.o{font-family:Arial,Helvetica,sans-serif;font-weight:400}
 </style>
+<style>
+/* أخف على الموبايل */
+@media (pointer:coarse),(max-width:700px){
+:root{--card:#fff}
+:root[data-theme=dark]{--card:#151a3a}
+*{backdrop-filter:none!important}
+body{background-attachment:scroll!important}
+.hero{animation:none!important}
+}
+</style>
 </head>
 <body>
 <button id="theme"></button>
@@ -355,22 +365,23 @@ draw();
 <script>
 (()=>{
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,dark=()=>document.documentElement.dataset.theme==="dark";
+const still=calm||matchMedia("(pointer:coarse),(max-width:700px)").matches;
 const c=document.getElementById("fx"),x=c.getContext("2d");let W,H,shot=null;
-const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener("resize",size);
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener("resize",()=>{size();if(still)paint(0)});
 const dots=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random(),p:Math.random()*6}));
 function paint(t){
  x.clearRect(0,0,W,H);
  if(dark()){
   for(const d of dots){x.globalAlpha=.35+.65*Math.abs(Math.sin(t/900+d.p));x.fillStyle="#fff";x.beginPath();x.arc(d.x*W,d.y*H,d.r*1.6+.3,0,7);x.fill()}
-  if(!shot&&Math.random()<.006)shot={x:Math.random()*W,y:Math.random()*H/3,a:1};
+  if(!still&&!shot&&Math.random()<.006)shot={x:Math.random()*W,y:Math.random()*H/3,a:1};
   if(shot){x.globalAlpha=shot.a;x.strokeStyle="#bfe9ff";x.lineWidth=2;x.beginPath();x.moveTo(shot.x,shot.y);x.lineTo(shot.x-70,shot.y-35);x.stroke();shot.x+=9;shot.y+=4.5;shot.a-=.02;if(shot.a<=0)shot=null}
  }else dots.slice(0,28).forEach((d,i)=>{x.globalAlpha=.16;x.fillStyle=["#6366f1","#06b6d4","#f59e0b"][i%3];x.beginPath();x.arc(d.x*W+Math.sin(t/2000+d.p)*20,((d.y-t/60000*(.3+d.r))%1+1)%1*H,6+d.r*22,0,7);x.fill()});
- if(!calm)requestAnimationFrame(paint);
+ if(!still)requestAnimationFrame(paint);
 }
 paint(0);
 const tb=document.getElementById("theme"),swap=tb.onclick;
 tb.setAttribute("aria-label","تبديل الوضع الليلي والنهاري");
-tb.onclick=()=>{const go=()=>{swap();if(calm)paint(0)};document.startViewTransition&&!calm?document.startViewTransition(go):go()};
+tb.onclick=()=>{const go=()=>{swap();if(still)paint(0)};document.startViewTransition&&!calm?document.startViewTransition(go):go()};
 const app=document.getElementById("app");let last="";
 function enter(){
  const n=app.querySelector(".top span");
